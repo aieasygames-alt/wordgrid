@@ -45,12 +45,12 @@ export default function WordsIndex() {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "WordGrid word list",
-    itemListElement: INDEXABLE_WORDS.map((word, index) => ({
+    name: "WordGrid word lists",
+    itemListElement: WORD_LIST_PAGES.map((page, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${BASE_URL}/words/${word}/`,
-      name: word.toUpperCase(),
+      url: `${BASE_URL}/words/${page.slug}/`,
+      name: page.h1,
     })),
   };
 

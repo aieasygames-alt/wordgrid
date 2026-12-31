@@ -2,8 +2,6 @@
 http://wordgrid.games/*    https://wordgrid.games/:splat   301
 http://www.wordgrid.games/* https://wordgrid.games/:splat  301
 http://*.wordgrid.games/*  https://wordgrid.games/:splat   301
-http://wordgrid.clevergoat.com/* https://wordgrid.games/:splat 301
-https://wordgrid.clevergoat.com/* https://wordgrid.games/:splat 301
 
 # Redirect www to apex on HTTPS
 https://www.wordgrid.games/* https://wordgrid.games/:splat  301
@@ -38,3 +36,7 @@ https://www.wordgrid.games/* https://wordgrid.games/:splat  301
 # Keep one strategy landing page for score-improvement intent.
 /guides/how-to-win-boggle/ /guides/word-grid-strategies/ 301
 /guides/how-to-win-boggle /guides/word-grid-strategies/ 301
+
+# Consolidate sensitive/duplicate solver alias onto canonical /solver/
+/boggle-cheat/ /solver/ 301
+/boggle-cheat /solver/ 301

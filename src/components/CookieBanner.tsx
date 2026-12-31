@@ -1,12 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { CONSENT_KEY, ConsentValue, updateAnalyticsConsent } from "@/lib/analytics-config";
 
 export default function CookieBanner() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
+    if (typeof (window as Window & { __tcfapi?: unknown }).__tcfapi === "function") {
+      return;
+    }
     try {
       const saved = localStorage.getItem(CONSENT_KEY);
       if (saved === "granted" || saved === "denied") return;
@@ -31,7 +35,11 @@ export default function CookieBanner() {
     >
       <div className="max-w-xl mx-auto lg:mx-0 bg-surface/95 backdrop-blur border border-border rounded-xl shadow-xl p-2.5 sm:p-3 flex items-center gap-2">
         <p className="text-xs text-text-muted flex-1 leading-snug">
-          Anonymous analytics help improve WordGrid.
+          Cookies help measure anonymous usage and keep WordGrid free. See our{" "}
+          <Link href="/privacy/" className="font-semibold text-primary hover:underline">
+            Privacy Policy
+          </Link>
+          .
         </p>
         <div className="flex gap-2 shrink-0">
           <button

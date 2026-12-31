@@ -21,14 +21,13 @@ export async function generateMetadata({
   const { word: paramWord } = await params;
   const word = paramWord.toUpperCase();
   const wordLower = paramWord.toLowerCase();
-  const isIndexable = INDEXABLE_WORDS.includes(wordLower);
   const points = scoreWord(wordLower);
 
   return {
     title: `${word} — WordGrid Word Guide`,
     description: `${word} is a ${word.length}-letter English word in WordGrid. It scores ${points} points and can appear in our curated puzzle word list.`,
     robots: {
-      index: isIndexable,
+      index: false,
       follow: true,
     },
     alternates: {

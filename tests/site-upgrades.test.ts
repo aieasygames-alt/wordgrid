@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
-import { ARCHIVE_START_DATE, getPublishedArchiveDates, isPublishedArchiveDate } from "../src/lib/archive-dates";
+import {
+  ARCHIVE_START_DATE,
+  getIndexableArchiveDates,
+  getPublishedArchiveDates,
+  isIndexableArchiveDate,
+  isPublishedArchiveDate,
+} from "../src/lib/archive-dates";
 import { generateSizedGrid, todayDateString } from "../src/lib/boggle";
 import { buildBoardUrl, decodeBoard } from "../src/lib/board-link";
 import { analyticsBootstrapScript, consentScript, GA_MEASUREMENT_ID, updateAnalyticsConsent } from "../src/lib/analytics-config";
@@ -9,7 +15,7 @@ import { crossedCompleteMilestones } from "../src/lib/complete-milestones";
 import { getPatternSprint, PatternFocus } from "../src/lib/pattern-sprint";
 import { Trie } from "../src/lib/dictionary";
 import { solveBoard } from "../src/lib/solver";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { getWeeklyChallenge } from "../src/lib/weekly-challenge";
 import { completeHintProgress, completeHintUnlock, CompletePuzzle } from "../src/lib/complete";
 import {
@@ -252,4 +258,38 @@ test("core navigation components emit trailing-slash canonical internal links", 
     );
     assert.deepEqual(missingSlash, [], `${file} has internal links missing trailing slash`);
   }
+});
+
+test("daily archive indexation uses a rolling 14-day window while retaining historical pages", () => {
+  const indexable = getIndexableArchiveDates("2026-11-21");
+  const published = getPublishedArchiveDates("2026-11-21");
+  assert.equal(indexable.length, 14);
+  assert.equal(indexable[0], "2026-11-21");
+  assert.equal(indexable.at(-1), "2026-11-08");
+  assert.equal(published.at(-1), ARCHIVE_START_DATE);
+  assert.ok(published.length > indexable.length);
+  assert.equal(isIndexableArchiveDate("2026-11-21", "2026-11-21"), true);
+  assert.equal(isIndexableArchiveDate("2026-11-08", "2026-11-21"), true);
+  assert.equal(isIndexableArchiveDate("2026-11-07", "2026-11-21"), false);
+});
+
+test("pre-AdSense privacy disclosures, sitemap trimming, and boggle-cheat redirect are in place", () => {
+  const privacy = readFileSync("src/app/privacy/page.tsx", "utf8");
+  for (const required of [
+    "Google AdSense",
+    "adssettings.google.com",
+    "policies.google.com/technologies/partner-sites",
+    "aboutads.info/choices",
+  ]) {
+    assert.ok(privacy.includes(required), `privacy policy missing ${required}`);
+  }
+
+  const sitemap = readFileSync("src/app/sitemap.ts", "utf8");
+  assert.ok(sitemap.includes("getIndexableArchiveDates"), "sitemap must use getIndexableArchiveDates");
+  assert.ok(!sitemap.includes("INDEXABLE_WORDS"), "sitemap must not include INDEXABLE_WORDS");
+
+  const redirects = readFileSync("public/_redirects", "utf8");
+  assert.ok(redirects.includes("/boggle-cheat/ /solver/ 301"));
+  assert.ok(redirects.includes("/boggle-cheat /solver/ 301"));
+  assert.equal(existsSync("src/app/boggle-cheat/page.tsx"), false);
 });

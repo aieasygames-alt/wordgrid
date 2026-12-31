@@ -149,7 +149,7 @@ export default function DailyArchivePage() {
                 <span className="text-xs text-text-dim">Review, replay, or share this board</span>
                 <div className="flex flex-wrap justify-end gap-2">
                   <Link
-                    href={`/daily/archive/${entry.date}`}
+                    href={`/daily/archive/${entry.date}/`}
                     className="inline-flex items-center rounded-xl bg-surface px-4 py-2 text-sm font-semibold hover:bg-surface-hover transition"
                   >
                     View details
@@ -164,7 +164,7 @@ export default function DailyArchivePage() {
                   )}
                   {index === 1 && (
                     <Link
-                      href={buildBoardUrl("/play", entry.grid, { mode: "timed", source: "daily-archive", date: entry.date })}
+                      href={buildBoardUrl("/play/", entry.grid, { mode: "timed", source: "daily-archive", date: entry.date })}
                       className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover transition"
                     >
                       Replay this board

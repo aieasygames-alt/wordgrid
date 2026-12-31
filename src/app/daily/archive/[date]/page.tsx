@@ -6,7 +6,7 @@ import {
   formatArchiveDate,
   getDailyArchiveEntry,
 } from "@/lib/daily-archive";
-import { getPublishedArchiveDates } from "@/lib/archive-dates";
+import { getPublishedArchiveDates, isIndexableArchiveDate } from "@/lib/archive-dates";
 import { buildBoardUrl } from "@/lib/board-link";
 
 const BASE_URL = "https://wordgrid.games";
@@ -35,6 +35,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description:
       `Review the WordGrid daily board for ${formatArchiveDate(entry.date)} with ${entry.totalWords} possible words, ${entry.totalPossibleScore} possible points, and the strongest word paths.`,
     alternates: { canonical: `${BASE_URL}/daily/archive/${entry.date}/` },
+    robots: {
+      index: isIndexableArchiveDate(entry.date),
+      follow: true,
+    },
     openGraph: {
       title: `${formatArchiveDate(entry.date)} Daily Board — WordGrid`,
       description: entry.detail,
@@ -54,24 +58,24 @@ export default async function DailyArchiveDetailPage({ params }: PageProps) {
   const index = archive.indexOf(entry.date);
   const newer = index > 0 ? archive[index - 1] : null;
   const older = index >= 0 && index < archive.length - 1 ? archive[index + 1] : null;
-  const replayPath = buildBoardUrl("/play", entry.grid, {
+  const replayPath = buildBoardUrl("/play/", entry.grid, {
     mode: "timed",
     source: "daily-archive",
     date: entry.date,
   });
-  const challengePath = buildBoardUrl("/challenge", entry.grid, {
+  const challengePath = buildBoardUrl("/challenge/", entry.grid, {
     score: entry.totalPossibleScore,
     mode: "daily",
     date: entry.date,
     max: entry.totalPossibleScore,
   });
-  const solverPath = buildBoardUrl("/solver", entry.grid);
+  const solverPath = buildBoardUrl("/solver/", entry.grid);
 
   const detailSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: `${formatArchiveDate(entry.date)} Daily Board`,
-    url: `${BASE_URL}/daily/archive/${entry.date}`,
+    url: `${BASE_URL}/daily/archive/${entry.date}/`,
     description: entry.detail,
     about: [
       `${entry.totalWords} possible words`,

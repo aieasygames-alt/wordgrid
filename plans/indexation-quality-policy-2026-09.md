@@ -11,15 +11,20 @@ Index pages that provide a distinct playable, instructional, or reference value.
 - Core experiences: `/`, `/play/`, `/daily/`, `/weekly/`, `/training/`, `/solver/`, `/challenge/`.
 - Distinct support tools: `/boggle-solver/` and `/word-grid-solver/` remain indexable only while Webmaster data shows distinct query demand.
 - Editorial guides with a unique audience or task.
-- Daily archive entries with deterministic boards, computed word/score data, replay, solver, and adjacent archive navigation.
-- Curated word pages that have a stable canonical URL and real study context.
+- Daily archive entries are indexable for the latest 14 days (`INDEXABLE_ARCHIVE_DAYS`), with deterministic boards, computed word/score data, replay, solver, and adjacent archive navigation. Older archive dates remain accessible as `noindex, follow` and are excluded from the sitemap.
+- Curated pattern word list pages (`/words/*-boggle-words/`, etc.) remain indexable in the sitemap.
 
 ### Kept Available, Not Indexed
 
+- Individual `/words/[word]/` pages: remain accessible for in-app reference and legacy phonetic redirects, use `noindex, follow`, and are excluded from the sitemap.
+- Older `/daily/archive/[date]/` pages beyond the rolling 14-day window: remain accessible for replay/review, use `noindex, follow`, and are excluded from the sitemap.
 - `/boggle-word-finder/`: equivalent user action to the main Solver.
-- `/boggle-cheat/`: equivalent post-game review action with a potentially low-quality query framing.
 
-These pages canonicalize to `/solver/`, use `noindex, follow`, and are excluded from the sitemap. Do not block them in `robots.txt`; crawlers need to see the directive.
+These pages use `noindex, follow` and are excluded from the sitemap. Do not block them in `robots.txt`; crawlers need to see the directive.
+
+### Consolidated via Permanent Redirect
+
+- `/boggle-cheat/`: removed static route and permanently redirected (`301`) to `/solver/`.
 
 ## Before Adding a New URL
 

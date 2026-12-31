@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import ChallengeClient from "./ChallengeClient";
 import GuideActionBar from "@/components/GuideActionBar";
 
@@ -23,7 +22,7 @@ export default function Page() {
     "@context": "https://schema.org",
     "@type": "VideoGame",
     name: "WordGrid Shared Board Challenge",
-    url: `${BASE_URL}/challenge`,
+    url: `${BASE_URL}/challenge/`,
     description:
       "A free browser word-grid challenge where players can open the same shared board and review it with a solver.",
     applicationCategory: "Game",
@@ -36,10 +35,10 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mx-auto max-w-7xl">
         <GuideActionBar
-          primary={{ href: "/play", label: "Play a fresh board", detail: "Start a new WordGrid round." }}
-          secondary={{ href: "/daily", label: "Use today&apos;s board", detail: "Everyone gets the same Daily grid." }}
-          tertiary={{ href: "/solver", label: "Review a board", detail: "Find missed words after a challenge." }}
-          quaternary={{ href: "/stats", label: "Check your stats", detail: "See local scores and streaks." }}
+          primary={{ href: "/play/", label: "Play a fresh board", detail: "Start a new WordGrid round." }}
+          secondary={{ href: "/daily/", label: "Use today's board", detail: "Everyone gets the same Daily grid." }}
+          tertiary={{ href: "/solver/", label: "Review a board", detail: "Find missed words after a challenge." }}
+          quaternary={{ href: "/stats/", label: "Check your stats", detail: "See local scores and streaks." }}
         />
         <ChallengeClient />
       </div>

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPublishedArchiveDates } from "@/lib/archive-dates";
-import { INDEXABLE_WORDS } from "@/lib/worddata";
+import { getIndexableArchiveDates } from "@/lib/archive-dates";
 import { WORD_LIST_PAGES } from "@/lib/word-lists";
 
 export const dynamic = "force-static";
@@ -14,9 +13,17 @@ const GUIDE_WORD_LIST_UPDATED = new Date("2026-07-13");
 const WORDS_UPDATED = new Date("2026-07-24");
 const NOVEMBER_UPDATED = new Date("2026-11-21");
 const DECEMBER_UPDATED = new Date("2026-12-31");
+const JANUARY_2027_UPDATED = new Date("2027-01-01");
 const UPDATED_URLS = new Set([
   "/play/", "/daily/", "/complete/", "/complete/archive/", "/training/",
   "/guides/most-common-boggle-words/",
+]);
+const JANUARY_2027_UPDATED_URLS = new Set([
+  "/privacy/",
+  "/words/",
+  "/solver/",
+  "/guides/",
+  "/daily/archive/",
 ]);
 const DECEMBER_UPDATED_URLS = new Set([
   "/",
@@ -32,6 +39,8 @@ const DECEMBER_UPDATED_URLS = new Set([
 ]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const indexableArchiveDates = getIndexableArchiveDates();
+  const latestArchiveDate = indexableArchiveDates[0];
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/`, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 1.0 },
     { url: `${BASE_URL}/about/`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.35 },
@@ -49,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/boggle-solver/`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.84 },
     { url: `${BASE_URL}/word-grid-solver/`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.84 },
     { url: `${BASE_URL}/boggle-timed-game/`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/daily/archive/`, lastModified: new Date(`${getPublishedArchiveDates()[0]}T00:00:00+08:00`), changeFrequency: "daily", priority: 0.8 },
+    { url: `${BASE_URL}/daily/archive/`, lastModified: latestArchiveDate ? new Date(`${latestArchiveDate}T00:00:00+08:00`) : SITE_UPDATED, changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE_URL}/solver/`, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE_URL}/guides/`, lastModified: GUIDE_UPDATED, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE_URL}/words/`, lastModified: WORDS_UPDATED, changeFrequency: "monthly", priority: 0.75 },
@@ -79,13 +88,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/guides/boggle-dictionary/`, lastModified: GUIDE_UPDATED, changeFrequency: "monthly", priority: 0.83 },
   ];
 
-  const wordPages: MetadataRoute.Sitemap = INDEXABLE_WORDS.map((w) => ({
-    url: `${BASE_URL}/words/${w}/`,
-    lastModified: WORDS_UPDATED,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
-
   const wordListPages: MetadataRoute.Sitemap = WORD_LIST_PAGES.map((page) => ({
     url: `${BASE_URL}/words/${page.slug}/`,
     lastModified: GUIDE_UPDATED,
@@ -93,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.82,
   }));
 
-  const archivePages: MetadataRoute.Sitemap = getPublishedArchiveDates().map((date) => ({
+  const archivePages: MetadataRoute.Sitemap = indexableArchiveDates.map((date) => ({
     url: `${BASE_URL}/daily/archive/${date}/`,
     lastModified: new Date(`${date}T00:00:00+08:00`),
     changeFrequency: "never",
@@ -103,12 +105,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages.map((page) => {
       const pathname = new URL(page.url).pathname;
+      if (JANUARY_2027_UPDATED_URLS.has(pathname)) return { ...page, lastModified: JANUARY_2027_UPDATED };
       if (DECEMBER_UPDATED_URLS.has(pathname)) return { ...page, lastModified: DECEMBER_UPDATED };
       if (UPDATED_URLS.has(pathname)) return { ...page, lastModified: NOVEMBER_UPDATED };
       return page;
     }),
     ...archivePages,
     ...wordListPages,
-    ...wordPages,
   ];
 }

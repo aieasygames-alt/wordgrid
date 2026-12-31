@@ -35,7 +35,7 @@ export default function Home() {
       "Play, solve, and learn with free Word Grid tools and guides.",
     potentialAction: {
       "@type": "PlayGameAction",
-      target: `${BASE_URL}/play`,
+      target: `${BASE_URL}/play/`,
     },
   };
   const organizationSchema = {

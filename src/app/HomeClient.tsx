@@ -89,7 +89,7 @@ export default function HomeClient() {
         </div>
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           <Link
-            href="/daily"
+            href="/daily/"
             className="group relative rounded-2xl border border-border/80 bg-gradient-to-br from-surface to-surface/40 p-5 transition-all hover:-translate-y-1 hover:border-amber-500/50 hover:shadow-xl hover:shadow-amber-500/10"
           >
             <div className="flex items-center justify-between">
@@ -107,7 +107,7 @@ export default function HomeClient() {
           </Link>
 
           <Link
-            href="/complete"
+            href="/complete/"
             className="group relative rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/15 via-surface to-surface/40 p-5 transition-all hover:-translate-y-1 hover:border-indigo-400/60 hover:shadow-xl hover:shadow-indigo-500/15"
           >
             <div className="flex items-center justify-between">
@@ -125,7 +125,7 @@ export default function HomeClient() {
           </Link>
 
           <Link
-            href="/zen"
+            href="/zen/"
             className="group relative rounded-2xl border border-border/80 bg-gradient-to-br from-surface to-surface/40 p-5 transition-all hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-500/10"
           >
             <div className="flex items-center justify-between">
@@ -143,7 +143,7 @@ export default function HomeClient() {
           </Link>
 
           <Link
-            href="/challenge"
+            href="/challenge/"
             className="group relative rounded-2xl border border-border/80 bg-gradient-to-br from-surface to-surface/40 p-5 transition-all hover:-translate-y-1 hover:border-rose-500/50 hover:shadow-xl hover:shadow-rose-500/10"
           >
             <div className="flex items-center justify-between">
@@ -161,7 +161,7 @@ export default function HomeClient() {
           </Link>
 
           <Link
-            href="/training"
+            href="/training/"
             className="group relative rounded-2xl border border-border/80 bg-gradient-to-br from-surface to-surface/40 p-5 transition-all hover:-translate-y-1 hover:border-violet-500/50 hover:shadow-xl hover:shadow-violet-500/10"
           >
             <div className="flex items-center justify-between">
@@ -179,7 +179,7 @@ export default function HomeClient() {
           </Link>
 
           <Link
-            href="/solver"
+            href="/solver/"
             className="group relative rounded-2xl border border-border/80 bg-gradient-to-br from-surface to-surface/40 p-5 transition-all hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10"
           >
             <div className="flex items-center justify-between">

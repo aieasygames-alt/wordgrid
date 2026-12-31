@@ -142,7 +142,7 @@ export default function WordPatternLibraryPage() {
               WordGrid
             </Link>
             <span>/</span>
-            <Link href="/guides" className="hover:text-text">
+            <Link href="/guides/" className="hover:text-text">
               Guides
             </Link>
           </nav>
@@ -174,7 +174,7 @@ export default function WordPatternLibraryPage() {
                 <Link href="/play/" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold">
                   Play
                 </Link>
-                <Link href="/words" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
+                <Link href="/words/" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
                   Words
                 </Link>
                 <Link href="/solver/" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">

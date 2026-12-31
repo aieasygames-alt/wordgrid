@@ -5,21 +5,22 @@ import GuideActionBar from "@/components/GuideActionBar";
 import BoggleWordChecker from "@/components/BoggleWordChecker";
 
 export const metadata: Metadata = {
-  title: "Free Boggle Word Checker — WordGrid Dictionary (3–6 Letters)",
+  title: "Boggle Dictionary & Word Checker — Check Valid Words & Points",
   description:
-    "Check whether a 3-6 letter word is in the current WordGrid dictionary, then review the path and score rules for a finished board.",
+    "Check one or multiple Boggle words at once against WordGrid's 55,000+ word dictionary, see Classic 4x4, Big 5x5, and WordGrid points, and settle common tabletop word disputes.",
   alternates: { canonical: "/guides/boggle-dictionary/" },
   keywords: [
     "boggle dictionary",
     "boggle word checker",
+    "boggle dictionary checker",
     "boggle valid words",
+    "is it a boggle word",
     "boggle word list",
-    "word grid dictionary",
   ],
   openGraph: {
-    title: "Free Word Checker — WordGrid Dictionary (3–6 Letters)",
+    title: "Boggle Dictionary & Word Checker — Batch Check & Points",
     description:
-      "Check the current WordGrid dictionary and learn what else a word needs to count on a board.",
+      "Batch-check up to 25 words against WordGrid's 55,000+ dictionary, compare Classic/Big/WordGrid points, and settle common tabletop Boggle disputes.",
   },
 };
 
@@ -27,36 +28,36 @@ const BASE_URL = "https://wordgrid.games";
 
 const faqItems = [
   {
-    question: "How do I check if a WordGrid word is valid?",
+    question: "How do I check if a Boggle word is valid?",
     answer:
-      "Use the checker on this page. A word must be in the current WordGrid list, contain 3 to 6 letters, and follow a legal adjacent path on the board without reusing a tile.",
+      "Use the batch checker above to test one or up to 25 words at once. In WordGrid Online, a word must appear in the built-in 3-6 letter list and follow a legal adjacent path without reusing a tile.",
+  },
+  {
+    question: "Are two-letter words allowed in Boggle?",
+    answer:
+      "No. Classic 4x4 Boggle and WordGrid Online require at least 3 letters, and Big Boggle (5x5 / 6x6) requires at least 4 letters. Two-letter words like QI or AT do not score.",
   },
   {
     question: "How many words are in the WordGrid dictionary?",
     answer:
-      "WordGrid currently validates against a built-in gameplay list of more than 55,000 words. It is a game-specific list, not a claim that every general-dictionary entry is playable.",
+      "WordGrid validates rounds against a built-in gameplay list of more than 55,000 words covering 3 to 6 letters. It is a game-specific list, so rare abbreviations or general-dictionary entries may not be included.",
   },
   {
-    question: "Does a checked word automatically score in a round?",
+    question: "Are plurals, verb tenses, and proper nouns allowed?",
     answer:
-      "No. A checker result only confirms dictionary membership. The word still needs a legal adjacent route in the exact board you are playing, and it must not reuse a tile.",
-  },
-  {
-    question: "When should I use the word checker?",
-    answer:
-      "Use it after a Timed, Zen, or Daily board to settle a question and study vocabulary. For a full-board review, use the solver after you have finished playing.",
+      "Common plurals and verb tenses (such as cats, played, or runs) are allowed as long as the full path exists on the board. Proper nouns, abbreviations, contractions, and hyphenated words are not allowed.",
   },
 ] as const;
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Boggle Dictionary and Word Checker: Valid Words",
+  headline: "Boggle Dictionary & Word Checker: Check Valid Words & Points",
   description:
-    "A current WordGrid dictionary checker with rules for valid paths, word length, and post-game review.",
+    "Batch Boggle word checker with Classic 4x4, Big 5x5, and WordGrid Online point values plus common tabletop word dispute rules.",
   author: { "@type": "Organization", name: "WordGrid" },
   publisher: { "@type": "Organization", name: "WordGrid" },
-  dateModified: "2026-11-21",
+  dateModified: "2026-12-31",
   mainEntityOfPage: `${BASE_URL}/guides/boggle-dictionary/`,
 };
 
@@ -95,7 +96,9 @@ export default function BoggleDictionaryGuide() {
             <Link href="/guides/" className="hover:text-text">Guides</Link>
           </nav>
           <h1 className="mb-2 text-4xl font-bold">Boggle dictionary and word checker</h1>
-          <p className="text-text-muted">Check a word against the current WordGrid list, then verify its route on the board.</p>
+          <p className="text-text-muted">
+            Check one or up to 25 words at once, compare Classic 4×4, Big 5×5, and WordGrid point values, and settle common tabletop disputes.
+          </p>
         </header>
 
         <div className="mb-8 max-w-3xl">
@@ -103,56 +106,65 @@ export default function BoggleDictionaryGuide() {
         </div>
 
         <GuideActionBar
-          primary={{ href: "/play/", label: "Play a board", detail: "Start Timed or Zen practice." }}
-          secondary={{ href: "/solver/", label: "Review a board", detail: "Find missed routes after play." }}
-          tertiary={{ href: "/words", label: "Browse words", detail: "Study current word lists." }}
-          quaternary={{ href: "/guides/boggle-scoring-sheet/", label: "See scoring", detail: "Check the 1/2/4/6 point table." }}
+          primary={{ href: "/guides/boggle-scoring-sheet/", label: "Score calculator", detail: "Cancel duplicates across players." }}
+          secondary={{ href: "/play/", label: "Play a board", detail: "Start Timed or Zen practice." }}
+          tertiary={{ href: "/solver/", label: "Review a board", detail: "Find missed routes after play." }}
+          quaternary={{ href: "/words/", label: "Browse words", detail: "Study current word lists." }}
         />
 
         <div className="max-w-3xl space-y-8 text-text">
-          <section className="space-y-3 leading-relaxed">
-            <p>
-              This <strong>Boggle word checker</strong> uses the same built-in
-              WordGrid word list that validates current rounds. It is useful for
-              reviewing a finished board, learning a word you missed, or settling
-              a casual post-game question.
-            </p>
-            <p>
-              A check is only the first step. A WordGrid word must be in the list,
-              have 3 to 6 letters, and trace through horizontally, vertically, or
-              diagonally adjacent tiles without reusing a tile.
-            </p>
-          </section>
-
-          <section className="rounded-xl border border-border bg-surface/50 p-5">
-            <h2 className="mb-3 text-2xl font-semibold text-primary">What makes a word count</h2>
+          <section className="rounded-2xl border border-border bg-surface/50 p-5">
+            <h2 className="mb-3 text-2xl font-semibold text-primary">Common Boggle word disputes</h2>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <h3 className="mb-2 font-semibold">Required</h3>
-                <ul className="space-y-2 text-sm leading-relaxed text-text-muted">
-                  <li>3 to 6 letters in the current WordGrid list.</li>
-                  <li>A route through touching horizontal, vertical, or diagonal tiles.</li>
-                  <li>No repeated tile in the same word.</li>
-                </ul>
+              <div className="rounded-xl bg-bg/60 p-4 border border-border/70">
+                <h3 className="font-semibold text-text">Two-letter words</h3>
+                <p className="mt-1 text-sm text-text-muted">
+                  <strong>Not allowed</strong> in Classic 4×4 Boggle or WordGrid Online (3-letter minimum). Big 5×5 Boggle requires 4 letters minimum.
+                </p>
               </div>
-              <div>
-                <h3 className="mb-2 font-semibold">Not enough on its own</h3>
-                <ul className="space-y-2 text-sm leading-relaxed text-text-muted">
-                  <li>Appearing in a general-purpose dictionary.</li>
-                  <li>Having the right length without a legal route.</li>
-                  <li>Seeing the same letter twice when its tile cannot be reused.</li>
-                </ul>
+              <div className="rounded-xl bg-bg/60 p-4 border border-border/70">
+                <h3 className="font-semibold text-text">Plurals &amp; verb tenses</h3>
+                <p className="mt-1 text-sm text-text-muted">
+                  <strong>Allowed.</strong> Singular, plural, past tense, and -ing forms all count as separate words when each has a valid path on the board.
+                </p>
+              </div>
+              <div className="rounded-xl bg-bg/60 p-4 border border-border/70">
+                <h3 className="font-semibold text-text">Proper nouns &amp; abbreviations</h3>
+                <p className="mt-1 text-sm text-text-muted">
+                  <strong>Not allowed.</strong> Capitalized names, brands, places, and acronyms are excluded unless they also exist as common dictionary words.
+                </p>
+              </div>
+              <div className="rounded-xl bg-bg/60 p-4 border border-border/70">
+                <h3 className="font-semibold text-text">The Qu tile rule</h3>
+                <p className="mt-1 text-sm text-text-muted">
+                  Qu sits on <strong>one square</strong> and counts as <strong>two letters</strong> (Q and U). You cannot split Q from U or skip past the tile.
+                </p>
+              </div>
+              <div className="rounded-xl bg-bg/60 p-4 border border-border/70 sm:col-span-2">
+                <h3 className="font-semibold text-text">Hyphenated words &amp; contractions</h3>
+                <p className="mt-1 text-sm text-text-muted">
+                  <strong>Not allowed.</strong> Words requiring apostrophes or hyphens are excluded from standard Boggle dictionaries and WordGrid rounds.
+                </p>
               </div>
             </div>
+          </section>
+
+          <section className="space-y-3 leading-relaxed">
+            <p>
+              This <strong>Boggle word checker</strong> uses the built-in WordGrid gameplay dictionary of more than 55,000 words (3–6 letters) and displays Classic 4×4, Big 5×5, and WordGrid Online point values side by side.
+            </p>
+            <p>
+              Remember: dictionary membership alone does not score a word. It must also trace through horizontally, vertically, or diagonally adjacent tiles without reusing any tile.
+            </p>
           </section>
 
           <section>
             <h2 className="mb-3 text-2xl font-semibold text-primary">A useful post-game routine</h2>
             <ol className="ml-4 list-decimal space-y-3 leading-relaxed">
-              <li>Finish your Timed, Zen, or Daily board before checking answers.</li>
-              <li>Use this checker for a word you are unsure about.</li>
-              <li>Open the <Link href="/solver/" className="text-primary hover:underline">solver</Link> to inspect all valid routes from the full board.</li>
-              <li>Study one current word family from the <Link href="/guides/boggle-word-lists/" className="text-primary hover:underline">word lists</Link> before your next board.</li>
+              <li>Finish your round before checking questionable words.</li>
+              <li>Paste disputed words into the batch checker above to verify membership and point values.</li>
+              <li>Open the <Link href="/guides/boggle-scoring-sheet/" className="text-primary hover:underline">Boggle score calculator</Link> to cancel duplicates across players.</li>
+              <li>Study common patterns in the <Link href="/guides/boggle-word-lists/" className="text-primary hover:underline">Boggle word lists</Link> before your next game.</li>
             </ol>
           </section>
 

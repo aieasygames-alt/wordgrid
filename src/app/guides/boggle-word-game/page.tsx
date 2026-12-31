@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import InstantPlayEmbed from "@/components/InstantPlayEmbed";
 
 export const metadata: Metadata = {
-  title: "Boggle Word Game: Rules, Scoring, and Free Online Play",
+  title: "Play Boggle Word Game Online Free — Rules, Scoring & Instant Board",
   description:
-    "Master the Boggle-style word game. Learn current WordGrid rules and scoring, then play free online with Timed, Zen, or Daily boards.",
+    "Play a free Boggle-style word grid game right in your browser with no download or sign-up. Learn diagonal rules, compare Classic tabletop vs WordGrid scoring, and start instantly.",
   alternates: { canonical: "/guides/boggle-word-game/" },
   keywords: [
     "boggle word game", "boggle word game rules", "boggle word game online",
@@ -29,7 +30,7 @@ const articleSchema = {
   author: { "@type": "Organization", name: "WordGrid" },
   publisher: { "@type": "Organization", name: "WordGrid" },
   datePublished: "2026-06-28",
-  dateModified: "2026-07-24",
+  dateModified: "2026-12-31",
   mainEntityOfPage: `${BASE_URL}/guides/boggle-word-game/`,
 };
 
@@ -126,8 +127,10 @@ export default function BoggleWordGameGuide() {
           <h1 className="text-4xl font-bold mb-2">
             Boggle Word Game: Rules, Scoring, and Free Online Play
           </h1>
-          <p className="text-text-muted">7 min read &middot; Updated July 24, 2026</p>
+          <p className="text-text-muted">Instant board + rules guide &middot; Updated December 31, 2026</p>
         </header>
+
+        <InstantPlayEmbed source="boggle-word-game" />
 
         <div className="space-y-6 text-text max-w-3xl">
           <section>
@@ -288,46 +291,42 @@ export default function BoggleWordGameGuide() {
 
           <section>
             <h2 className="text-2xl font-semibold text-primary mb-3">
-              Boggle Word Game Scoring
+              Boggle Word Game Scoring: Classic Tabletop vs WordGrid Online
             </h2>
             <p className="leading-relaxed mb-3">
-              The scoring system is designed to reward longer words heavily:
+              Classic tabletop Boggle and WordGrid Online both reward longer words,
+              though WordGrid Online scales steeper across its 3–6 letter browser dictionary:
             </p>
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="text-left py-2 text-text-muted">
-                    Word Length
-                  </th>
-                  <th className="text-left py-2 text-text-muted">Points</th>
-                  <th className="text-left py-2 text-text-muted">Value</th>
+                  <th className="text-left py-2 text-text-muted">Word Length</th>
+                  <th className="text-left py-2 text-text-muted">Classic 4×4 Tabletop</th>
+                  <th className="text-left py-2 text-text-muted">WordGrid Online</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  [3, 1, "Baseline"],
-                  [4, 2, "2× baseline"],
-                  [5, 4, "4× baseline"],
-                  [6, 6, "6× baseline"],
-                ].map(([len, pts, value]) => (
-                  <tr key={String(len)} className="border-b border-surface">
-                    <td className="py-2">{len} letters</td>
-                    <td className="py-2 text-primary font-semibold">{pts} pts</td>
-                    <td className="py-2 text-xs text-text-dim">{value}</td>
+                  ["3 letters", "1 pt", "1 pt"],
+                  ["4 letters", "1 pt", "2 pts"],
+                  ["5 letters", "2 pts", "4 pts"],
+                  ["6 letters", "3 pts", "6 pts"],
+                  ["7 letters", "5 pts", "Outside 3–6 list"],
+                  ["8+ letters", "11 pts", "Outside 3–6 list"],
+                ].map(([len, classic, wg]) => (
+                  <tr key={len} className="border-b border-surface">
+                    <td className="py-2">{len}</td>
+                    <td className="py-2 font-semibold">{classic}</td>
+                    <td className="py-2 text-primary font-semibold">{wg}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <p className="leading-relaxed mt-3">
-              <strong>The key insight:</strong> A single 5-letter word is worth
-              as much as four 3-letter words. This is why competitive players
-              prioritize finding longer words over grabbing every short word in
-              sight.
-            </p>
-            <p className="leading-relaxed mt-3">
-              For the exact point table and stronger score benchmarks, see the{" "}
+              In multiplayer tabletop rounds, duplicate words found by two or more players cancel out.
+              Try our interactive{" "}
               <Link href="/guides/boggle-scoring-sheet/" className="text-primary hover:underline">
-                Boggle scoring sheet
+                Boggle score calculator &amp; scoring chart
               </Link>
               .
             </p>

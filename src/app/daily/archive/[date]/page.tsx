@@ -94,7 +94,7 @@ export default async function DailyArchiveDetailPage({ params }: PageProps) {
               WordGrid
             </Link>
             <span>/</span>
-            <Link href="/daily/archive" className="hover:text-text">
+            <Link href="/daily/archive/" className="hover:text-text">
               Archive
             </Link>
             <span>/</span>
@@ -132,7 +132,7 @@ export default async function DailyArchiveDetailPage({ params }: PageProps) {
                 <Link href={solverPath} className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
                   Review in Solver
                 </Link>
-                <Link href="/daily/archive" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
+                <Link href="/daily/archive/" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
                   Back to archive
                 </Link>
               </div>
@@ -275,10 +275,10 @@ export default async function DailyArchiveDetailPage({ params }: PageProps) {
                     Older board
                   </Link>
                 )}
-                <Link href="/stats" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
+                <Link href="/stats/" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
                   Stats
                 </Link>
-                <Link href="/solver" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
+                <Link href="/solver/" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
                   Solver
                 </Link>
               </div>

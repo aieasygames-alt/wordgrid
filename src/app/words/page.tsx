@@ -138,7 +138,7 @@ export default function WordsIndex() {
                     Open a word page to study length, score, and related patterns.
                   </p>
                 </div>
-                <Link href="/guides/boggle-dictionary" className="text-sm text-primary hover:underline">
+                <Link href="/guides/boggle-dictionary/" className="text-sm text-primary hover:underline">
                   Dictionary guide
                 </Link>
               </div>
@@ -176,19 +176,19 @@ export default function WordsIndex() {
 
             <nav className="flex gap-3 flex-wrap">
               <Link
-                href="/play"
+                href="/play/"
                 className="px-5 py-3 bg-primary hover:bg-primary-hover transition rounded-xl font-semibold"
               >
                 Play
               </Link>
               <Link
-                href="/solver"
+                href="/solver/"
                 className="px-5 py-3 bg-surface hover:bg-surface-hover transition rounded-xl font-semibold"
               >
                 Solve
               </Link>
               <Link
-                href="/guides"
+                href="/guides/"
                 className="px-5 py-3 bg-surface hover:bg-surface-hover transition rounded-xl font-semibold"
               >
                 Learn

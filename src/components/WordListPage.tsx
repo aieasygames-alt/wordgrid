@@ -64,7 +64,7 @@ export default function WordListPage({ page }: WordListPageProps) {
         <nav className="text-sm text-text-dim flex items-center gap-2 mb-4">
           <Link href="/" className="hover:text-text">WordGrid</Link>
           <span>/</span>
-          <Link href="/words" className="hover:text-text">Words</Link>
+          <Link href="/words/" className="hover:text-text">Words</Link>
         </nav>
         <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
@@ -143,7 +143,7 @@ export default function WordListPage({ page }: WordListPageProps) {
           <span className="rounded-full bg-primary/15 px-3 py-1 text-xs font-semibold text-primary">
             {filteredWords.length} results
           </span>
-          <Link href="/words" className="rounded-full bg-bg/60 px-3 py-1 text-xs font-semibold text-text-muted hover:text-text">
+          <Link href="/words/" className="rounded-full bg-bg/60 px-3 py-1 text-xs font-semibold text-text-muted hover:text-text">
             Reset
           </Link>
           <button

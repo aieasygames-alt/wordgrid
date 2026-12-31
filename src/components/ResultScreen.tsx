@@ -1075,7 +1075,7 @@ export default function ResultScreen({
           </a>
           {mode !== "daily" && (
             <a
-              href="/daily"
+              href="/daily/"
               onClick={() => trackEvent("result_next_action", { action: "daily", mode, board_size: grid.length })}
               className="rounded-xl bg-surface px-5 py-3 font-semibold transition hover:bg-surface-hover"
             >
@@ -1084,7 +1084,7 @@ export default function ResultScreen({
           )}
           {mode === "daily" && (
             <Link
-              href="/daily/archive"
+              href="/daily/archive/"
               onClick={() => trackEvent("result_next_action", { action: "daily_archive", mode, board_size: grid.length })}
               className="rounded-xl bg-surface px-5 py-3 font-semibold transition hover:bg-surface-hover"
             >
@@ -1092,7 +1092,7 @@ export default function ResultScreen({
             </Link>
           )}
           <a
-            href="/stats"
+            href="/stats/"
             onClick={() => trackEvent("result_next_action", { action: "stats", mode, board_size: grid.length })}
             className="rounded-xl bg-surface px-5 py-3 font-semibold transition hover:bg-surface-hover"
           >
@@ -1120,7 +1120,7 @@ export default function ResultScreen({
         </a>
         {mode === "daily" && (
           <a
-            href="/daily"
+            href="/daily/"
             onClick={() => trackEvent("result_next_action", { action: "daily_return", mode, board_size: grid.length })}
             className="rounded-xl bg-surface px-6 py-3 font-semibold transition hover:bg-surface-hover"
           >

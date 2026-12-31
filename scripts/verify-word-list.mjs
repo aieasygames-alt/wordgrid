@@ -208,11 +208,33 @@ const unsupportedClaims = [
   "8+ letters",
 ];
 
+const tabletopComparisonPages = new Set([
+  "src/app/guides/boggle-scoring-sheet/page.tsx",
+  "src/app/guides/boggle-rules-beginners/page.tsx",
+  "src/app/guides/boggle-word-game/page.tsx",
+]);
+
+const tabletopAllowedClaims = new Set([
+  "3-minute",
+  "3 minutes",
+  "7 letters",
+  "7+",
+  "8+ letters",
+  "2-letter words",
+]);
+
 for (const page of currentRulesPages) {
   const source = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
-  const found = unsupportedClaims.filter((claim) => source.includes(claim));
+  const isComparison = tabletopComparisonPages.has(page);
+  const found = unsupportedClaims.filter((claim) => {
+    if (isComparison && tabletopAllowedClaims.has(claim)) return false;
+    return source.includes(claim);
+  });
   if (found.length > 0) {
     throw new Error(`${page} contains unsupported current-product claims: ${found.join(", ")}`);
+  }
+  if (isComparison && (!source.includes("3–6") && !source.includes("3-6"))) {
+    throw new Error(`${page} must clearly state WordGrid's 3-6 letter dictionary when comparing with tabletop Boggle.`);
   }
 }
 

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const GUIDES = [
   {
-    href: "/guides/play-word-grid-online",
+    href: "/guides/play-word-grid-online/",
     title: "Play Word Grid Online Free: Start Instantly, No Download",
     description:
       "Start a free word grid game in your browser, then learn the rules, Daily board, and solver workflow.",
@@ -27,7 +27,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/boggle-rules-beginners",
+    href: "/guides/boggle-rules-beginners/",
     title: "Boggle Rules for Beginners: How to Play, Score, and Win",
     description:
       "Never played Boggle or a word grid game before? Learn the rules, scoring, valid words, and Qu tile behavior with a real example board.",
@@ -36,7 +36,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/how-to-find-more-words",
+    href: "/guides/how-to-find-more-words/",
     title: "How to Find More Words in Word Grid Puzzles",
     description:
       "Six proven techniques to spot more words — prefix scanning, plurals, Qu strategy, diagonal awareness, and more.",
@@ -45,7 +45,7 @@ const GUIDES = [
     date: "2026-06-19",
   },
   {
-    href: "/guides/word-grid-vs-boggle",
+    href: "/guides/word-grid-vs-boggle/",
     title: "Word Grid vs Boggle: What's the Difference?",
     description:
       "Boggle has been around since 1972. We break down how online word grid games compare — the rules, the scoring, and what's changed.",
@@ -54,7 +54,7 @@ const GUIDES = [
     date: "2026-06-20",
   },
   {
-    href: "/guides/word-grid-vs-word-search",
+    href: "/guides/word-grid-vs-word-search/",
     title: "Word Grid vs Word Search vs Crossword: Key Differences",
     description:
       "Compare word grid games, word search puzzles, and crosswords so you can pick the right online word puzzle for how you want to play.",
@@ -63,7 +63,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/word-grid-strategies",
+    href: "/guides/word-grid-strategies/",
     title: "Word Grid Strategies: Score Higher Every Game",
     description:
       "Advanced scoring strategy, time management breakdown, and word family patterns to maximize your score.",
@@ -81,7 +81,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/boggle-word-game",
+    href: "/guides/boggle-word-game/",
     title: "Boggle Word Game: Rules, Scoring, and Free Online Play",
     description:
       "Overview guide for the Boggle word game: short rules, scoring, free online play, and next-step resources.",
@@ -90,7 +90,7 @@ const GUIDES = [
     date: "2026-06-28",
   },
   {
-    href: "/guides/boggle-tips-tricks",
+    href: "/guides/boggle-tips-tricks/",
     title: "Boggle Tips and Tricks — Quick Techniques to Find More Words",
     description:
       "Practical Boggle tips and tricks to find more words instantly. Learn grid scanning, letter patterns, word extensions, and time-saving shortcuts.",
@@ -99,7 +99,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/boggle-strategy-guide",
+    href: "/guides/boggle-strategy-guide/",
     title: "Boggle Strategy Guide — Complete Competitive Playbook",
     description:
       "Master Boggle with comprehensive competitive strategy. Learn advanced grid analysis, word optimization, time management, and championship-level patterns.",
@@ -108,7 +108,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/boggle-rules-printable",
+    href: "/guides/boggle-rules-printable/",
     title: "Boggle Rules Printable — Free PDF Reference Sheet",
     description:
       "Printable Boggle rules reference sheet. Free PDF download with complete game rules, scoring table, word validity guidelines, and quick reference for players.",
@@ -117,7 +117,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/boggle-scoring-sheet",
+    href: "/guides/boggle-scoring-sheet/",
     title: "Boggle Scoring Sheet — Points Table & Calculation Guide",
     description:
       "Complete Boggle scoring reference with points table, calculation examples, and scoring strategies. Learn how points work and optimize your gameplay.",
@@ -126,7 +126,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/boggle-rules-for-kids",
+    href: "/guides/boggle-rules-for-kids/",
     title: "Boggle Rules for Kids: Easy Rules for Children and Classrooms",
     description:
       "Easy Boggle rules for kids, parents, and teachers with simple examples, classroom tips, scoring basics, and variations.",
@@ -135,7 +135,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/boggle-variants",
+    href: "/guides/boggle-variants/",
     title: "Boggle Variants — Fun Game Variations & Alternatives",
     description:
       "Explore fun Boggle variants and game variations. Big Boggle, Boggle Junior, themed games, solo challenges, and creative rule modifications for game nights.",
@@ -144,7 +144,7 @@ const GUIDES = [
     date: "2026-06-29",
   },
   {
-    href: "/guides/advanced-boggle-strategies",
+    href: "/guides/advanced-boggle-strategies/",
     title: "Advanced Boggle Strategies — Expert-Level Techniques",
     description:
       "Master advanced Boggle strategies from expert players. Learn grid mapping algorithms, word optimization techniques, competitive time management, and pattern recognition systems for 60+ scores.",
@@ -153,7 +153,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/boggle-word-lists",
+    href: "/guides/boggle-word-lists/",
     title: "Boggle Word List: Common Words by Letter and Pattern",
     description:
       "Common Boggle words organized by starting letter, high-value endings, and reusable patterns to improve word-finding speed and score.",
@@ -162,7 +162,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/most-common-boggle-words",
+    href: "/guides/most-common-boggle-words/",
     title: "Most Common Boggle Words — Top 100 High-Frequency List",
     description:
       "Top 100 most common Boggle words found in gameplay. High-frequency word list with bonus combinations, letter patterns, and expert strategies for instant recognition.",
@@ -171,7 +171,7 @@ const GUIDES = [
     date: "2026-06-29",
   },
   {
-    href: "/guides/word-pattern-library",
+    href: "/guides/word-pattern-library/",
     title: "Word Grid Pattern Library — Prefixes, Suffixes & Qu",
     description:
       "A practical pattern library for scanning prefixes, suffixes, plurals, word families, and Qu before the board runs dry.",
@@ -180,7 +180,7 @@ const GUIDES = [
     date: "2026-07-09",
   },
   {
-    href: "/guides/prefix-strategy",
+    href: "/guides/prefix-strategy/",
     title: "Prefix Strategy for Word Grid — RE, UN, IN & PRE",
     description:
       "Learn how prefixes turn one stem into a family of related answers and make the board easier to scan.",
@@ -189,7 +189,7 @@ const GUIDES = [
     date: "2026-07-09",
   },
   {
-    href: "/guides/suffix-strategy",
+    href: "/guides/suffix-strategy/",
     title: "Suffix Strategy for Word Grid — ING, ED, ER & LY",
     description:
       "Use endings to extend base words, pick up cheap plural points, and raise your score efficiently.",
@@ -198,7 +198,7 @@ const GUIDES = [
     date: "2026-07-09",
   },
   {
-    href: "/guides/qu-strategy",
+    href: "/guides/qu-strategy/",
     title: "Qu Strategy for Word Grid — Find Qu Words Faster",
     description:
       "A special-case guide for the Qu tile and the high-value words it unlocks.",
@@ -207,7 +207,7 @@ const GUIDES = [
     date: "2026-07-09",
   },
   {
-    href: "/guides/boggle-solver",
+    href: "/guides/boggle-solver/",
     title: "Boggle Solver: Find All Words in Any Word Grid",
     description:
       "Use the free Boggle solver after a round to find every valid word, compare scores, and review missed patterns.",
@@ -216,7 +216,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/boggle-generator",
+    href: "/guides/boggle-generator/",
     title: "Boggle Generator: Create Free 4x4, 5x5, and 6x6 Boards",
     description:
       "Create free 4x4, 5x5, and 6x6 Boggle-style boards for practice, teaching, game nights, and solver review.",
@@ -225,7 +225,7 @@ const GUIDES = [
     date: "2026-08-05",
   },
   {
-    href: "/guides/boggle-dictionary",
+    href: "/guides/boggle-dictionary/",
     title: "Boggle Dictionary: Valid Words, Word Lists, and Lookup Rules",
     description:
       "Valid-word rules, lookup guidance, and vocabulary patterns for players using Boggle-style word grids.",
@@ -241,38 +241,38 @@ const CLUSTERS = [
   {
     title: "Play",
     links: [
-      { href: "/play", label: "Play word grid online free" },
-      { href: "/daily", label: "Daily word grid puzzle" },
-      { href: "/zen", label: "Zen practice mode" },
+      { href: "/play/", label: "Play word grid online free" },
+      { href: "/daily/", label: "Daily word grid puzzle" },
+      { href: "/zen/", label: "Zen practice mode" },
     ],
   },
   {
     title: "Rules",
     links: [
-      { href: "/guides/boggle-rules-beginners", label: "Boggle rules for beginners" },
-      { href: "/guides/boggle-rules-for-kids", label: "Boggle rules for kids" },
-      { href: "/guides/boggle-rules-printable", label: "Printable Boggle rules" },
+      { href: "/guides/boggle-rules-beginners/", label: "Boggle rules for beginners" },
+      { href: "/guides/boggle-rules-for-kids/", label: "Boggle rules for kids" },
+      { href: "/guides/boggle-rules-printable/", label: "Printable Boggle rules" },
     ],
   },
   {
     title: "Solver",
     links: [
-      { href: "/solver", label: "Live Boggle solver" },
-      { href: "/boggle-solver", label: "Boggle solver online" },
-      { href: "/word-grid-solver", label: "Word grid solver" },
-      { href: "/boggle-word-finder", label: "Boggle word finder" },
-      { href: "/guides/boggle-solver", label: "How to use a solver" },
-      { href: "/guides/boggle-dictionary", label: "Boggle dictionary rules" },
+      { href: "/solver/", label: "Live Boggle solver" },
+      { href: "/boggle-solver/", label: "Boggle solver online" },
+      { href: "/word-grid-solver/", label: "Word grid solver" },
+      { href: "/boggle-word-finder/", label: "Boggle word finder" },
+      { href: "/guides/boggle-solver/", label: "How to use a solver" },
+      { href: "/guides/boggle-dictionary/", label: "Boggle dictionary rules" },
     ],
   },
   {
     title: "Vocabulary",
     links: [
-      { href: "/guides/boggle-word-lists", label: "Boggle word list" },
-      { href: "/guides/most-common-boggle-words", label: "Most common Boggle words" },
-      { href: "/guides/word-pattern-library", label: "Word pattern library" },
-      { href: "/words/common-boggle-words", label: "Common Boggle words" },
-      { href: "/words/words-with-qu", label: "Words with Qu" },
+      { href: "/guides/boggle-word-lists/", label: "Boggle word list" },
+      { href: "/guides/most-common-boggle-words/", label: "Most common Boggle words" },
+      { href: "/guides/word-pattern-library/", label: "Word pattern library" },
+      { href: "/words/common-boggle-words/", label: "Common Boggle words" },
+      { href: "/words/words-with-qu/", label: "Words with Qu" },
     ],
   },
 ];
@@ -339,7 +339,7 @@ export default function GuidesIndex() {
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             <Link
-              href="/guides/word-grid-vs-word-search"
+              href="/guides/word-grid-vs-word-search/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
             >
               <div className="font-semibold text-primary">Word Grid vs Word Search</div>
@@ -348,7 +348,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/play"
+              href="/play/"
               className="block bg-primary/10 hover:bg-primary/15 transition rounded-xl p-4 border border-primary/20"
             >
               <div className="font-semibold text-primary">Play Word Grid Online Free</div>
@@ -367,7 +367,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/solver"
+              href="/solver/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
             >
               <div className="font-semibold text-primary">Word Grid Solver</div>
@@ -376,7 +376,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/guides/boggle-rules-beginners"
+              href="/guides/boggle-rules-beginners/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
             >
               <div className="font-semibold text-primary">Boggle Rules for Beginners</div>
@@ -385,7 +385,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/guides/most-common-boggle-words"
+              href="/guides/most-common-boggle-words/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
             >
               <div className="font-semibold text-primary">Most Common Boggle Words</div>
@@ -394,7 +394,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/guides/word-pattern-library"
+              href="/guides/word-pattern-library/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
             >
               <div className="font-semibold text-primary">Word Grid Pattern Library</div>
@@ -403,7 +403,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/guides/boggle-word-lists"
+              href="/guides/boggle-word-lists/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
             >
               <div className="font-semibold text-primary">Boggle Word Lists</div>
@@ -412,7 +412,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/words/common-boggle-words"
+              href="/words/common-boggle-words/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
             >
               <div className="font-semibold text-primary">Common Boggle Words</div>
@@ -421,7 +421,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/words/words-with-qu"
+              href="/words/words-with-qu/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
             >
               <div className="font-semibold text-primary">Boggle Words with Qu</div>
@@ -430,7 +430,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/guides/boggle-dictionary"
+              href="/guides/boggle-dictionary/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
             >
               <div className="font-semibold text-primary">Boggle Dictionary</div>
@@ -439,7 +439,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/guides/prefix-strategy"
+              href="/guides/prefix-strategy/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
             >
               <div className="font-semibold text-primary">Prefix Strategy</div>
@@ -456,7 +456,7 @@ export default function GuidesIndex() {
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <Link
-              href="/guides/boggle-rules-beginners"
+              href="/guides/boggle-rules-beginners/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-5"
             >
               <h3 className="font-semibold text-lg mb-1">Learn the rules</h3>
@@ -465,7 +465,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/guides/boggle-scoring-sheet"
+              href="/guides/boggle-scoring-sheet/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-5"
             >
               <h3 className="font-semibold text-lg mb-1">Understand scoring</h3>
@@ -474,7 +474,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/guides/boggle-dictionary"
+              href="/guides/boggle-dictionary/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-5"
             >
               <h3 className="font-semibold text-lg mb-1">Build vocabulary</h3>
@@ -483,7 +483,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/solver"
+              href="/solver/"
               className="block bg-primary/10 hover:bg-primary/15 transition rounded-xl p-5 border border-primary/20"
             >
               <h3 className="font-semibold text-lg mb-1 text-primary">Review with the solver</h3>
@@ -500,7 +500,7 @@ export default function GuidesIndex() {
           </h2>
           <div className="grid gap-3 sm:grid-cols-3">
             <Link
-              href="/guides/most-common-boggle-words"
+              href="/guides/most-common-boggle-words/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-5"
             >
               <h3 className="font-semibold text-lg mb-1">Common words first</h3>
@@ -510,7 +510,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/guides/boggle-word-lists"
+              href="/guides/boggle-word-lists/"
               className="block bg-surface/50 hover:bg-surface transition rounded-xl p-5"
             >
               <h3 className="font-semibold text-lg mb-1">Browse by letter</h3>
@@ -520,7 +520,7 @@ export default function GuidesIndex() {
               </p>
             </Link>
             <Link
-              href="/play"
+              href="/play/"
               className="block bg-primary/10 hover:bg-primary/15 transition rounded-xl p-5 border border-primary/20"
             >
               <h3 className="font-semibold text-lg mb-1 text-primary">Practice now</h3>
@@ -567,13 +567,13 @@ export default function GuidesIndex() {
           </p>
           <div className="flex gap-3">
             <Link
-              href="/play"
+              href="/play/"
               className="px-6 py-3 bg-primary hover:bg-primary-hover transition rounded-xl font-semibold"
             >
               Play
             </Link>
             <Link
-              href="/daily"
+              href="/daily/"
               className="px-6 py-3 bg-surface hover:bg-surface-hover transition rounded-xl font-semibold"
             >
               Daily

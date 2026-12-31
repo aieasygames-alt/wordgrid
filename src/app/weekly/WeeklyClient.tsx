@@ -55,13 +55,13 @@ export default function WeeklyClient({ challenge }: { challenge: WeeklyChallenge
         />
         <section className="mt-6 grid gap-3 sm:grid-cols-3">
           <Link
-            href="/solver"
+            href="/solver/"
             className="rounded-xl border border-border bg-surface/50 px-4 py-3 text-sm font-semibold hover:bg-surface transition"
           >
             Review a board with the solver
           </Link>
           <Link
-            href="/challenge"
+            href="/challenge/"
             className="rounded-xl border border-border bg-surface/50 px-4 py-3 text-sm font-semibold hover:bg-surface transition"
           >
             Share a challenge board

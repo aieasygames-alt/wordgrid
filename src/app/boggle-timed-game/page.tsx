@@ -69,7 +69,7 @@ export default function BoggleTimedGamePage() {
           <nav className="mb-4 flex items-center gap-2 text-sm text-text-dim">
             <Link href="/" className="hover:text-text">WordGrid</Link>
             <span>/</span>
-            <Link href="/play" className="hover:text-text">Play</Link>
+            <Link href="/play/" className="hover:text-text">Play</Link>
           </nav>
           <h1 className="mb-2 text-4xl font-bold">Boggle timed game</h1>
           <p className="max-w-3xl text-text-muted">
@@ -78,10 +78,10 @@ export default function BoggleTimedGamePage() {
         </header>
 
         <GuideActionBar
-          primary={{ href: "/play", label: "Start timed play", detail: "Choose a board size and mode." }}
-          secondary={{ href: "/zen", label: "Open Zen", detail: "Practice without a clock." }}
-          tertiary={{ href: "/daily", label: "Play Daily", detail: "Try today's shared board." }}
-          quaternary={{ href: "/solver", label: "Review a board", detail: "Find routes after play." }}
+          primary={{ href: "/play/", label: "Start timed play", detail: "Choose a board size and mode." }}
+          secondary={{ href: "/zen/", label: "Open Zen", detail: "Practice without a clock." }}
+          tertiary={{ href: "/daily/", label: "Play Daily", detail: "Try today's shared board." }}
+          quaternary={{ href: "/solver/", label: "Review a board", detail: "Find routes after play." }}
         />
 
         <div className="max-w-3xl space-y-8 text-text">
@@ -94,7 +94,7 @@ export default function BoggleTimedGamePage() {
             </p>
             <p>
               The most useful routine is to play first, then use the
-              <Link href="/solver" className="text-primary hover:underline"> solver</Link>
+              <Link href="/solver/" className="text-primary hover:underline"> solver</Link>
               {" "}afterwards to inspect the valid routes you missed. That keeps
               the timed round honest while making every board a practice session.
             </p>

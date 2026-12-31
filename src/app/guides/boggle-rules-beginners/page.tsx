@@ -5,9 +5,9 @@ import GuideActionBar from "@/components/GuideActionBar";
 import TrackedGuideLink from "@/components/TrackedGuideLink";
 
 export const metadata: Metadata = {
-  title: "Boggle Rules for Beginners — How to Play WordGrid",
+  title: "Boggle Rules: How to Play, Diagonal Paths & Scoring Guide",
   description:
-    "Learn the WordGrid Boggle-style rules: adjacent letters, valid words, the Qu tile, Timed and Zen modes, and scoring basics with examples.",
+    "Learn how to play Boggle in 30 seconds: adjacent & diagonal paths, Qu tile, duplicate word cancellation, 4x4 vs 5x5 rules, and Classic vs WordGrid scoring.",
   alternates: { canonical: "/guides/boggle-rules-beginners/" },
   keywords: [
     "rules of boggle", "boggle rules", "how to play boggle",
@@ -31,7 +31,7 @@ const articleSchema = {
   author: { "@type": "Organization", name: "WordGrid" },
   publisher: { "@type": "Organization", name: "WordGrid" },
   datePublished: "2026-06-20",
-  dateModified: "2026-11-21",
+  dateModified: "2026-12-31",
   mainEntityOfPage: "https://wordgrid.games/guides/boggle-rules-beginners/",
 };
 
@@ -71,6 +71,22 @@ const faqSchema = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "WordGrid offers Timed and Zen practice modes. The Daily board gives everyone the same board for the day.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can you go diagonal in Boggle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. You can connect tiles horizontally, vertically, or diagonally in any of the 8 surrounding directions as long as each tile is used only once per word.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do duplicate words count in Boggle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No, in multiplayer tabletop Boggle any word written by two or more players cancels out and scores 0 points for everyone who listed it. Only unique valid words score points.",
       },
     },
     {
@@ -129,8 +145,40 @@ export default function BoggleRulesGuide() {
           <h1 className="text-4xl font-bold mb-2">
             Boggle Rules for Beginners: How to Play, Score, and Win
           </h1>
-          <p className="text-text-muted">8 min read &middot; Updated November 21, 2026</p>
+          <p className="text-text-muted">8 min read &middot; Updated December 31, 2026</p>
         </header>
+
+        <section aria-labelledby="quick-rule-answers" className="mb-6 rounded-2xl border border-border bg-surface/50 p-5">
+          <h2 id="quick-rule-answers" className="text-xl font-bold text-primary">
+            Quick Answers to Common Boggle Rule Questions
+          </h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+            <div className="rounded-xl bg-bg/60 p-3.5 border border-border/70">
+              <div className="font-bold text-text">Can you go diagonal?</div>
+              <p className="mt-1 text-text-muted">Yes — all 8 surrounding directions are legal.</p>
+            </div>
+            <div className="rounded-xl bg-bg/60 p-3.5 border border-border/70">
+              <div className="font-bold text-text">Do duplicates cancel out?</div>
+              <p className="mt-1 text-text-muted">Yes — in multiplayer tabletop, shared words score 0.</p>
+            </div>
+            <div className="rounded-xl bg-bg/60 p-3.5 border border-border/70">
+              <div className="font-bold text-text">Minimum word length</div>
+              <p className="mt-1 text-text-muted">3 letters on 4×4 (and WordGrid); 4 letters on 5×5 Big Boggle.</p>
+            </div>
+            <div className="rounded-xl bg-bg/60 p-3.5 border border-border/70">
+              <div className="font-bold text-text">Plurals &amp; verb forms</div>
+              <p className="mt-1 text-text-muted">Yes — each valid form counts as its own word.</p>
+            </div>
+            <div className="rounded-xl bg-bg/60 p-3.5 border border-border/70">
+              <div className="font-bold text-text">Proper nouns &amp; acronyms</div>
+              <p className="mt-1 text-text-muted">No — names, brands, and abbreviations are excluded.</p>
+            </div>
+            <div className="rounded-xl bg-bg/60 p-3.5 border border-border/70">
+              <div className="font-bold text-text">Can you reuse a tile?</div>
+              <p className="mt-1 text-text-muted">No — each die can only be used once per word.</p>
+            </div>
+          </div>
+        </section>
 
         <section aria-labelledby="rules-quick-start" className="mb-6 rounded-2xl border border-primary/30 bg-primary/5 p-5">
           <h2 id="rules-quick-start" className="text-xl font-bold">How to play in 30 seconds</h2>
@@ -153,8 +201,8 @@ export default function BoggleRulesGuide() {
 
         <GuideActionBar
           primary={{ href: "/play/", label: "Play the rules", detail: "Try a live board while the basics are fresh." }}
-          secondary={{ href: "/guides/boggle-scoring-sheet/", label: "Learn scoring", detail: "See points by word length with examples." }}
-          tertiary={{ href: "/words", label: "Study words", detail: "Build vocabulary and spot useful patterns." }}
+          secondary={{ href: "/guides/boggle-scoring-sheet/", label: "Score calculator", detail: "Classic 4x4, Big 5x5 & WordGrid points." }}
+          tertiary={{ href: "/words/", label: "Study words", detail: "Build vocabulary and spot useful patterns." }}
           quaternary={{ href: "/solver/", label: "Review a board", detail: "Use Solver after you finish playing." }}
         />
 
@@ -334,51 +382,49 @@ export default function BoggleRulesGuide() {
           {/* Scoring */}
           <section>
             <h2 className="text-2xl font-semibold text-primary mb-3">
-              How Scoring Works
+              How Scoring Works: Classic Tabletop vs WordGrid Online
             </h2>
             <p className="leading-relaxed mb-3">
-              Points scale with word length, and longer words are worth
-              dramatically more per letter. Here&apos;s the current scoring
-              table used in WordGrid:
+              Classic tabletop Boggle and WordGrid Online use different point
+              tables. Check whichever column matches your game:
             </p>
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
                   <th className="text-left py-2 text-text-muted">Word Length</th>
-                  <th className="text-left py-2 text-text-muted">Points</th>
-                  <th className="text-left py-2 text-text-muted">Real Example</th>
+                  <th className="text-left py-2 text-text-muted">Classic 4×4 Tabletop</th>
+                  <th className="text-left py-2 text-text-muted">WordGrid Online</th>
+                  <th className="text-left py-2 text-text-muted">Example</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  [3, 1, "CAT, RUN, THE"],
-                  [4, 2, "PLAY, STAR, WORD"],
-                  [5, 4, "QUEST, TRAIN, BOARD"],
-                  [6, 6, "PLAYER, GARDEN, ACTION"],
-                ].map(([len, pts, example]) => (
-                  <tr key={String(len)} className="border-b border-surface">
-                    <td className="py-2">{len} letters</td>
-                    <td className="py-2 text-primary font-semibold">{pts} pts</td>
+                  ["3 letters", "1 pt", "1 pt", "CAT, RUN, THE"],
+                  ["4 letters", "1 pt", "2 pts", "PLAY, STAR, WORD"],
+                  ["5 letters", "2 pts", "4 pts", "QUEST, TRAIN, BOARD"],
+                  ["6 letters", "3 pts", "6 pts", "PLAYER, GARDEN, ACTION"],
+                  ["7 letters", "5 pts", "Outside 3–6 list", "Playing, Starter"],
+                  ["8+ letters", "11 pts", "Outside 3–6 list", "Treasure, Gardens"],
+                ].map(([len, classic, wg, example]) => (
+                  <tr key={len} className="border-b border-surface">
+                    <td className="py-2 font-semibold">{len}</td>
+                    <td className="py-2">{classic}</td>
+                    <td className="py-2 text-primary font-semibold">{wg}</td>
                     <td className="py-2 text-text-dim text-xs">{example}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <p className="leading-relaxed mt-3">
-              Notice the jump from 4 letters to 5: that&apos;s 2 points to 4
-              points — double. A single 5-letter word is worth as much as four
-              3-letter words. This is why experienced players stop chasing tiny
-              words once they spot something longer.
+              In Big Boggle (5×5 / 6×6) tabletop games, the Classic point values
+              apply with a 4-letter minimum. WordGrid&apos;s current online
+              dictionary contains words through 6 letters.
             </p>
             <p className="leading-relaxed mt-3">
-              The current WordGrid word list contains words through 6 letters.
-              The table above is the point system players can use today.
-            </p>
-            <p className="leading-relaxed mt-3">
-              If you want the full points table with examples and winning score
-              ranges, open the{" "}
+              Need to tally a multiplayer round with automatic duplicate cancellation?
+              Open the{" "}
               <a href="/guides/boggle-scoring-sheet/" className="text-primary hover:underline">
-                Boggle scoring sheet
+                Boggle score calculator &amp; scoring chart
               </a>
               .
             </p>

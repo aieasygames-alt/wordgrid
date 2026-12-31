@@ -13,10 +13,22 @@ const GUIDE_PATTERN_UPDATED = new Date("2026-07-09");
 const GUIDE_WORD_LIST_UPDATED = new Date("2026-07-13");
 const WORDS_UPDATED = new Date("2026-07-24");
 const NOVEMBER_UPDATED = new Date("2026-11-21");
+const DECEMBER_UPDATED = new Date("2026-12-31");
 const UPDATED_URLS = new Set([
-  "/", "/play/", "/daily/", "/complete/", "/complete/archive/", "/training/",
-  "/guides/boggle-rules-beginners/", "/guides/boggle-word-lists/",
-  "/guides/most-common-boggle-words/", "/guides/boggle-generator/", "/guides/boggle-dictionary/",
+  "/play/", "/daily/", "/complete/", "/complete/archive/", "/training/",
+  "/guides/most-common-boggle-words/",
+]);
+const DECEMBER_UPDATED_URLS = new Set([
+  "/",
+  "/guides/boggle-scoring-sheet/",
+  "/guides/boggle-generator/",
+  "/guides/boggle-dictionary/",
+  "/guides/boggle-word-lists/",
+  "/guides/boggle-rules-beginners/",
+  "/guides/boggle-word-game/",
+  "/guides/play-boggle-online-free/",
+  "/guides/play-word-grid-online/",
+  "/guides/boggle-tips-tricks/",
 ]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -88,5 +100,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.72,
   }));
 
-  return [...staticPages.map((page) => UPDATED_URLS.has(new URL(page.url).pathname) ? { ...page, lastModified: NOVEMBER_UPDATED } : page), ...archivePages, ...wordListPages, ...wordPages];
+  return [
+    ...staticPages.map((page) => {
+      const pathname = new URL(page.url).pathname;
+      if (DECEMBER_UPDATED_URLS.has(pathname)) return { ...page, lastModified: DECEMBER_UPDATED };
+      if (UPDATED_URLS.has(pathname)) return { ...page, lastModified: NOVEMBER_UPDATED };
+      return page;
+    }),
+    ...archivePages,
+    ...wordListPages,
+    ...wordPages,
+  ];
 }

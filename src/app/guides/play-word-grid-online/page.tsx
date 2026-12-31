@@ -30,6 +30,7 @@ export default function PlayWordGridOnlineGuide() {
         "Submit three-letter or longer words without reusing a tile.",
         "Finish the board, then review the missed paths before you play again.",
       ]}
+      showInstantBoard
     />
   );
 }

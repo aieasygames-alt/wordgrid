@@ -45,7 +45,7 @@ export default function DailyStatusBar({ mode = "daily" }: { mode?: "daily" | "w
       </div>
       <div className="border border-border bg-surface/60 px-4 py-3">
         <div className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">Your baseline</div>
-        <div className="mt-1 font-semibold text-text">{average > 0 ? `${average.toFixed(0)} avg · ${streak} day streak` : <Link href="/stats" className="text-primary hover:underline">Play to set a baseline</Link>}</div>
+        <div className="mt-1 font-semibold text-text">{average > 0 ? `${average.toFixed(0)} avg · ${streak} day streak` : <Link href="/stats/" className="text-primary hover:underline">Play to set a baseline</Link>}</div>
       </div>
     </section>
   );

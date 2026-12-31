@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GuideDesktopShell } from "@/components/GuideDesktopShell";
 import GuideActionBar from "@/components/GuideActionBar";
+import InstantPlayEmbed from "@/components/InstantPlayEmbed";
 
 const BASE_URL = "https://wordgrid.games";
 
@@ -12,6 +13,7 @@ type OnlinePlayGuideProps = {
   focusTitle: string;
   focusCopy: string;
   focusSteps: string[];
+  showInstantBoard?: boolean;
 };
 
 const faqItems = [
@@ -29,6 +31,7 @@ export default function OnlinePlayGuide({
   focusTitle,
   focusCopy,
   focusSteps,
+  showInstantBoard = false,
 }: OnlinePlayGuideProps) {
   const schema = {
     "@context": "https://schema.org",
@@ -36,7 +39,7 @@ export default function OnlinePlayGuide({
     headline: title,
     description,
     url: `${BASE_URL}${canonicalPath}`,
-    dateModified: "2026-09-27",
+    dateModified: "2026-12-31",
     mainEntity: {
       "@type": "FAQPage",
       mainEntity: faqItems.map((item) => ({
@@ -62,6 +65,8 @@ export default function OnlinePlayGuide({
             <h1 className="mt-2 text-4xl font-bold">{title}</h1>
             <p className="mt-3 max-w-3xl leading-relaxed text-text-muted">{description}</p>
           </header>
+
+          {showInstantBoard && <InstantPlayEmbed source={canonicalPath} />}
 
           <GuideActionBar
             primary={{ href: "/play/", label: "Start a fresh board", detail: "Choose a mode and play in your browser" }}

@@ -112,16 +112,16 @@ export default function StatsClient() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href="/play" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold shadow-lg shadow-primary/20">
+              <Link href="/play/" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold shadow-lg shadow-primary/20">
                 Play
               </Link>
-              <Link href="/daily" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
+              <Link href="/daily/" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
                 Daily
               </Link>
-              <Link href="/daily/archive" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
+              <Link href="/daily/archive/" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
                 Archive
               </Link>
-              <Link href="/solver" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
+              <Link href="/solver/" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
                 Solver
               </Link>
             </div>
@@ -140,13 +140,13 @@ export default function StatsClient() {
                 to your browser.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Link href="/play" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold">
+                <Link href="/play/" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold">
                   Start playing
                 </Link>
-                <Link href="/daily/archive" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
+                <Link href="/daily/archive/" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
                   Browse archive
                 </Link>
-                <Link href="/solver" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
+                <Link href="/solver/" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
                   Try the solver
                 </Link>
               </div>
@@ -189,13 +189,13 @@ export default function StatsClient() {
               <div className="rounded-3xl border border-border bg-surface/50 p-6 sm:p-8">
                 <h2 className="text-2xl font-semibold text-text">Good first steps</h2>
                 <div className="mt-4 grid gap-2">
-                  <Link href="/play" className="rounded-xl bg-primary px-4 py-3 font-semibold text-white hover:bg-primary-hover transition">
+                  <Link href="/play/" className="rounded-xl bg-primary px-4 py-3 font-semibold text-white hover:bg-primary-hover transition">
                     Play a timed round
                   </Link>
-                  <Link href="/daily" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+                  <Link href="/daily/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                     Try today's board
                   </Link>
-                  <Link href="/zen" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+                  <Link href="/zen/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                     Practice in Zen
                   </Link>
                 </div>

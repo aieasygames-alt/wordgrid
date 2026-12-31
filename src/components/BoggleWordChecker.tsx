@@ -2,85 +2,247 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { loadDictionary } from "@/lib/dictionary";
+import { scoreWordByRuleset } from "@/lib/boggle-scoring";
 import { trackEvent } from "@/lib/analytics";
 
-type CheckState = "idle" | "loading" | "valid" | "invalid" | "format" | "error";
+type CheckStatus = "valid" | "invalid" | "too_short" | "outside_range" | "format";
 
-function normalizeWord(value: string) {
-  return value.trim().toUpperCase();
+interface CheckedWordResult {
+  word: string;
+  status: CheckStatus;
+  classicPts: number;
+  bigPts: number;
+  wordgridPts: number;
 }
 
-export default function BoggleWordChecker() {
+const MAX_BATCH = 25;
+const QUICK_EXAMPLES = ["QUIZ", "EQUAL", "QI", "AUR", "QUARTZ"];
+
+function parseBatch(raw: string): { words: string[]; truncated: boolean } {
+  const parts = raw
+    .split(/[\s,;]+/)
+    .map((part) => part.trim().toUpperCase())
+    .filter(Boolean);
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const part of parts) {
+    if (seen.has(part)) continue;
+    seen.add(part);
+    unique.push(part);
+  }
+  return {
+    words: unique.slice(0, MAX_BATCH),
+    truncated: unique.length > MAX_BATCH,
+  };
+}
+
+export default function BoggleWordChecker({ compact = false }: { compact?: boolean }) {
   const [value, setValue] = useState("");
-  const [state, setState] = useState<CheckState>("idle");
-  const [word, setWord] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [results, setResults] = useState<CheckedWordResult[]>([]);
+  const [truncated, setTruncated] = useState(false);
 
   useEffect(() => {
     loadDictionary().catch(() => {
-      // The submit action exposes an actionable error if a load cannot recover.
+      // Submit exposes an actionable error if loading fails.
     });
   }, []);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const normalized = normalizeWord(value);
-    setWord(normalized);
-    trackEvent("word_check_submit", { word_length: normalized.length });
+  async function runCheck(rawInput: string) {
+    const { words, truncated: wasTruncated } = parseBatch(rawInput);
+    setTruncated(wasTruncated);
+    setError(null);
 
-    if (!/^[A-Z]+$/.test(normalized) || normalized.length < 3) {
-      setState("format");
-      trackEvent("word_check_result", { result: "format", word_length: normalized.length });
+    if (!words.length) {
+      setResults([]);
       return;
     }
 
-    setState("loading");
+    trackEvent("word_check_submit", { word_length: words[0].length, count: words.length });
+    setLoading(true);
     try {
       const dictionary = await loadDictionary();
-      const result = dictionary.contains(normalized) ? "valid" : "invalid";
-      setState(result);
-      trackEvent("word_check_result", { result, word_length: normalized.length });
+      const nextResults: CheckedWordResult[] = words.map((word) => {
+        if (!/^[A-Z]+$/.test(word)) {
+          return { word, status: "format", classicPts: 0, bigPts: 0, wordgridPts: 0 };
+        }
+        const classicPts = scoreWordByRuleset(word, "classic");
+        const bigPts = scoreWordByRuleset(word, "big");
+        const wordgridPts = scoreWordByRuleset(word, "wordgrid");
+
+        if (word.length < 3) {
+          return { word, status: "too_short", classicPts, bigPts, wordgridPts };
+        }
+        if (word.length > 6) {
+          return { word, status: "outside_range", classicPts, bigPts, wordgridPts: 0 };
+        }
+        const valid = dictionary.contains(word);
+        return {
+          word,
+          status: valid ? "valid" : "invalid",
+          classicPts,
+          bigPts,
+          wordgridPts: valid ? wordgridPts : 0,
+        };
+      });
+
+      setResults(nextResults);
+      const validCount = nextResults.filter((item) => item.status === "valid").length;
+      trackEvent("word_check_result", {
+        result: words.length === 1 ? nextResults[0].status : `batch:${validCount}/${words.length}`,
+        word_length: words[0].length,
+        count: words.length,
+      });
     } catch {
-      setState("error");
-      trackEvent("word_check_result", { result: "error", word_length: normalized.length });
+      setError("The word list could not load. Please try again.");
+      trackEvent("word_check_result", { result: "error", count: words.length });
+    } finally {
+      setLoading(false);
     }
   }
 
-  const result = {
-    idle: null,
-    loading: <p className="mt-3 text-sm text-text-muted" role="status">Checking WordGrid&apos;s word list...</p>,
-    valid: <p className="mt-3 rounded-lg bg-success-bg px-3 py-2 text-sm font-medium text-success" role="status"><strong>{word}</strong> is in the WordGrid word list.</p>,
-    invalid: <p className="mt-3 rounded-lg bg-danger-bg px-3 py-2 text-sm font-medium text-danger" role="status"><strong>{word}</strong> is not in the WordGrid word list.</p>,
-    format: <p className="mt-3 rounded-lg bg-surface px-3 py-2 text-sm text-text-muted" role="status">Enter one English word with at least 3 letters. Spaces, numbers, and punctuation are not accepted.</p>,
-    error: <p className="mt-3 rounded-lg bg-danger-bg px-3 py-2 text-sm text-danger" role="alert">The word list could not load. Please try again.</p>,
-  }[state];
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void runCheck(value);
+  }
+
+  function handleQuickCheck(word: string) {
+    setValue(word);
+    void runCheck(word);
+  }
 
   return (
-    <section className="rounded-xl border border-border bg-surface/50 p-5 sm:p-6" aria-labelledby="word-checker-title">
+    <section
+      className={`rounded-2xl border border-border bg-surface/50 ${compact ? "p-4 sm:p-5" : "p-5 sm:p-6"}`}
+      aria-labelledby="word-checker-title"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h2 id="word-checker-title" className="text-xl font-semibold text-text">Check a WordGrid word</h2>
-          <p className="mt-1 text-sm leading-relaxed text-text-muted">Use the same word list that validates WordGrid rounds. Check after a game, not during a live challenge.</p>
+          <h2 id="word-checker-title" className={`${compact ? "text-lg" : "text-xl"} font-semibold text-text`}>
+            Check one or multiple Boggle words
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-text-muted">
+            Paste up to {MAX_BATCH} words separated by spaces, commas, or new lines to check WordGrid&apos;s 55,000+ list and compare Classic 4×4, Big 5×5, and WordGrid points.
+          </p>
         </div>
-        <span className="text-xs font-semibold uppercase tracking-wide text-text-dim">3–6 letters</span>
+        <span className="text-xs font-semibold uppercase tracking-wide text-text-dim">
+          Batch up to {MAX_BATCH}
+        </span>
       </div>
-      <form className="mt-4 flex flex-col gap-3 sm:flex-row" onSubmit={handleSubmit}>
-        <label className="sr-only" htmlFor="boggle-word-checker">Word to check</label>
-        <input
-          id="boggle-word-checker"
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-          className="min-w-0 flex-1 rounded-lg border border-border bg-bg px-3 py-2.5 font-mono uppercase text-text outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30"
-          placeholder="Type a word, e.g. GARDEN"
-          autoComplete="off"
-          spellCheck="false"
-          maxLength={40}
-        />
-        <button type="submit" disabled={state === "loading"} className="rounded-lg bg-primary px-4 py-2.5 font-semibold text-white transition hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-bg disabled:opacity-50">
-          {state === "loading" ? "Checking…" : "Check word"}
+
+      <form className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start" onSubmit={handleSubmit}>
+        <label className="sr-only" htmlFor={compact ? "boggle-word-checker-compact" : "boggle-word-checker"}>
+          Words to check
+        </label>
+        {compact ? (
+          <input
+            id="boggle-word-checker-compact"
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            className="min-w-0 flex-1 rounded-lg border border-border bg-bg px-3 py-2.5 font-mono text-sm uppercase text-text outline-none transition placeholder:font-sans placeholder:normal-case placeholder:text-text-dim focus:border-primary focus:ring-2 focus:ring-primary/30"
+            placeholder="e.g. QUIZ, EQUAL, AUR, GARDEN"
+            autoComplete="off"
+            spellCheck="false"
+            maxLength={400}
+          />
+        ) : (
+          <textarea
+            id="boggle-word-checker"
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            rows={2}
+            className="min-w-0 flex-1 rounded-lg border border-border bg-bg px-3 py-2.5 font-mono text-sm uppercase text-text outline-none transition placeholder:font-sans placeholder:normal-case placeholder:text-text-dim focus:border-primary focus:ring-2 focus:ring-primary/30"
+            placeholder="Type one or more words, e.g. QUIZ, EQUAL, QI, AUR, GARDEN"
+            autoComplete="off"
+            spellCheck="false"
+            maxLength={600}
+          />
+        )}
+        <button
+          type="submit"
+          disabled={loading}
+          className="rounded-lg bg-primary px-4 py-2.5 font-semibold text-white transition hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-bg disabled:opacity-50 whitespace-nowrap"
+        >
+          {loading ? "Checking…" : "Check words"}
         </button>
       </form>
-      {result}
-      <p className="mt-3 text-xs leading-relaxed text-text-dim">A word still has to follow the board path: adjacent tiles only, with no tile reused in the same word. The Qu tile represents Q and U together.</p>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <span className="text-xs text-text-dim">Quick dispute checks:</span>
+        {QUICK_EXAMPLES.map((example) => (
+          <button
+            key={example}
+            type="button"
+            onClick={() => handleQuickCheck(example)}
+            className="rounded-full border border-border bg-bg px-2.5 py-0.5 font-mono text-xs font-semibold text-text-muted transition hover:border-primary/50 hover:text-primary"
+          >
+            {example}
+          </button>
+        ))}
+      </div>
+
+      {error && (
+        <p className="mt-3 rounded-lg bg-danger-bg px-3 py-2 text-sm text-danger" role="alert">
+          {error}
+        </p>
+      )}
+
+      {truncated && (
+        <p className="mt-3 text-xs text-accent">
+          Only the first {MAX_BATCH} unique words were checked.
+        </p>
+      )}
+
+      {results.length > 0 && (
+        <ul className="mt-4 space-y-2" role="status" aria-live="polite">
+          {results.map((item) => {
+            const badge =
+              item.status === "valid"
+                ? { label: "In WordGrid list", cls: "bg-success-bg/70 text-success border-success/30" }
+                : item.status === "invalid"
+                ? { label: "Not in WordGrid list", cls: "bg-danger-bg/60 text-danger border-danger/30" }
+                : item.status === "too_short"
+                ? { label: "Too short (<3 letters)", cls: "bg-surface text-text-muted border-border" }
+                : item.status === "outside_range"
+                ? { label: "7+ letters (outside 3–6 online list)", cls: "bg-surface text-accent border-accent/30" }
+                : { label: "Letters only (A–Z)", cls: "bg-surface text-text-muted border-border" };
+
+            return (
+              <li
+                key={item.word}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg/70 px-3.5 py-2.5"
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-sm font-bold text-text">{item.word}</span>
+                  <span className={`rounded-md border px-2 py-0.5 text-xs font-semibold ${badge.cls}`}>
+                    {badge.label}
+                  </span>
+                </div>
+                {(item.status === "valid" || item.status === "outside_range") && (
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                    <span className="rounded bg-surface px-2 py-0.5 text-text-muted">
+                      Classic: {item.classicPts}p
+                    </span>
+                    <span className="rounded bg-surface px-2 py-0.5 text-text-muted">
+                      Big 5×5: {item.bigPts}p
+                    </span>
+                    {item.status === "valid" && (
+                      <span className="rounded bg-primary/15 px-2 py-0.5 text-primary">
+                        WordGrid: {item.wordgridPts}p
+                      </span>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <p className="mt-3 text-xs leading-relaxed text-text-dim">
+        A word still must trace through adjacent tiles without reusing a tile. Qu counts as one tile (two letters). Tabletop 7+ letter words are scored above for reference, while WordGrid Online checks its built-in 3–6 letter dictionary.
+      </p>
     </section>
   );
 }

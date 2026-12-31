@@ -39,7 +39,7 @@ export default function TrainingClient() {
     return (
       <main className="min-h-screen px-4 py-8 sm:py-12">
         <div className="mx-auto max-w-4xl">
-          <Link href="/training" className="text-sm text-text-dim hover:text-text">WordGrid training</Link>
+          <Link href="/training/" className="text-sm text-text-dim hover:text-text">WordGrid training</Link>
           <ResultScreen
             grid={sprint.grid}
             trie={result.trie}
@@ -97,8 +97,8 @@ export default function TrainingClient() {
         </section>
         <section className="mt-8 grid gap-3 sm:grid-cols-3">
           <Link href="/play?mode=zen" className="border border-border bg-surface/50 px-4 py-3 text-sm font-semibold transition hover:bg-surface">Practice without a clock</Link>
-          <Link href="/daily" className="border border-border bg-surface/50 px-4 py-3 text-sm font-semibold transition hover:bg-surface">Play today&apos;s Daily</Link>
-          <Link href="/guides/word-pattern-library" className="border border-primary/20 bg-primary/10 px-4 py-3 text-sm font-semibold text-primary transition hover:bg-primary/15">Open pattern library</Link>
+          <Link href="/daily/" className="border border-border bg-surface/50 px-4 py-3 text-sm font-semibold transition hover:bg-surface">Play today&apos;s Daily</Link>
+          <Link href="/guides/word-pattern-library/" className="border border-primary/20 bg-primary/10 px-4 py-3 text-sm font-semibold text-primary transition hover:bg-primary/15">Open pattern library</Link>
         </section>
       </article>
     </main>

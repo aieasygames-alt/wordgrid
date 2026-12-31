@@ -12,12 +12,12 @@ interface Props {
 }
 
 const GAME_MODES = [
-  { href: "/daily", label: "Daily", icon: "🔥", tag: "Daily" },
-  { href: "/complete", label: "Complete", icon: "🧩", tag: "Untimed" },
-  { href: "/play", label: "Play", icon: "⚡", tag: "3 Min" },
-  { href: "/zen", label: "Zen", icon: "🧘", tag: "Practice" },
-  { href: "/training", label: "Training", icon: "🎯", tag: "Sprint" },
-  { href: "/challenge", label: "VS Friends", icon: "⚔️", tag: "Room" },
+  { href: "/daily/", label: "Daily", icon: "🔥", tag: "Daily" },
+  { href: "/complete/", label: "Complete", icon: "🧩", tag: "Untimed" },
+  { href: "/play/", label: "Play", icon: "⚡", tag: "3 Min" },
+  { href: "/zen/", label: "Zen", icon: "🧘", tag: "Practice" },
+  { href: "/training/", label: "Training", icon: "🎯", tag: "Sprint" },
+  { href: "/challenge/", label: "VS Friends", icon: "⚔️", tag: "Room" },
 ];
 
 export default function GameHeader({ currentMode }: Props) {
@@ -96,7 +96,7 @@ export default function GameHeader({ currentMode }: Props) {
           <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Streak Counter Button */}
             <Link
-              href="/daily"
+              href="/daily/"
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-border/60 bg-surface/70 hover:bg-surface text-text transition text-xs font-bold"
               title={`Current Streak: ${streak.currentStreak} days`}
             >
@@ -116,7 +116,7 @@ export default function GameHeader({ currentMode }: Props) {
 
             {/* Stats Link */}
             <Link
-              href="/stats"
+              href="/stats/"
               aria-label="View game statistics"
               className="flex items-center justify-center w-8 h-8 rounded-xl border border-border/60 bg-surface/70 hover:bg-surface text-text-muted hover:text-text transition text-xs"
               title="Statistics"

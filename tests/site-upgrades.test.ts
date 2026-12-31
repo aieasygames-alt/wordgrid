@@ -12,6 +12,19 @@ import { solveBoard } from "../src/lib/solver";
 import { readFileSync } from "node:fs";
 import { getWeeklyChallenge } from "../src/lib/weekly-challenge";
 import { completeHintProgress, completeHintUnlock, CompletePuzzle } from "../src/lib/complete";
+import {
+  scoreWordByRuleset,
+  parseWordListInput,
+  scoreMultiplayerRound,
+  scoreCountTally,
+} from "../src/lib/boggle-scoring";
+import {
+  normalizeTileLetter,
+  updateGridCell,
+  parseBoardLetters,
+  canTraceWordOnGrid,
+  buildBoardWithTargetWords,
+} from "../src/lib/custom-board";
 import completeBank from "../public/data/complete/bank-v1.json";
 
 test("daily archive retains old URLs when advancing across the UTC+8 day boundary", () => {
@@ -149,4 +162,94 @@ test("hint countdown uses whole target words at exact thresholds and ignores bon
     assert.equal(next?.remaining ?? 0, expectedRemaining);
   }
   assert.ok(completeHintProgress(puzzle, { found: puzzle.requiredWords, revealed: [] }).every(step => step.unlocked && step.remaining === 0));
+});
+
+test("boggle scoring rulesets calculate Classic 4x4, Big 5x5, and WordGrid Online points accurately", () => {
+  const expected: Array<[string, number, number, number]> = [
+    ["AT", 0, 0, 0],
+    ["CAT", 1, 0, 1],
+    ["PLAY", 1, 1, 2],
+    ["QUICK", 2, 2, 4],
+    ["GARDEN", 3, 3, 6],
+    ["PLAYING", 5, 5, 0],
+    ["TREASURE", 11, 11, 0],
+    ["TREASURES", 11, 11, 0],
+  ];
+  for (const [word, classic, big, wordgrid] of expected) {
+    assert.equal(scoreWordByRuleset(word, "classic"), classic, `classic ${word}`);
+    assert.equal(scoreWordByRuleset(word, "big"), big, `big ${word}`);
+    assert.equal(scoreWordByRuleset(word, "wordgrid"), wordgrid, `wordgrid ${word}`);
+  }
+  assert.deepEqual(parseWordListInput("cat, CAT\nplay; STAR  play"), ["CAT", "PLAY", "STAR"]);
+
+  const round = scoreMultiplayerRound(
+    [
+      { name: "Alice", rawWords: "CAT, PLAY, GARDEN, AT" },
+      { name: "Bob", rawWords: "PLAY, PLAYING, CAT" },
+    ],
+    "classic",
+    { cancelDuplicates: true }
+  );
+  assert.deepEqual(round.sharedDuplicates, ["CAT", "PLAY"]);
+  assert.equal(round.players[0].total, 3);
+  assert.equal(round.players[1].total, 5);
+  assert.deepEqual(round.winnerIndices, [1]);
+
+  const noCancel = scoreMultiplayerRound(
+    [
+      { name: "Alice", rawWords: "PLAY" },
+      { name: "Bob", rawWords: "PLAY" },
+    ],
+    "wordgrid",
+    { cancelDuplicates: false }
+  );
+  assert.deepEqual(noCancel.sharedDuplicates, []);
+  assert.deepEqual(noCancel.winnerIndices, [0, 1]);
+  assert.equal(noCancel.players[0].total, 2);
+
+  assert.equal(scoreCountTally({ 3: 2, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 }, "classic"), 2 + 1 + 2 + 3 + 5 + 11);
+  assert.equal(scoreCountTally({ 3: 2, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 }, "big"), 0 + 1 + 2 + 3 + 5 + 11);
+  assert.equal(scoreCountTally({ 3: 2, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 }, "wordgrid"), 2 + 2 + 4 + 6 + 0 + 0);
+});
+
+test("custom board helpers normalize Qu tiles, parse layouts, and trace every placed target word", () => {
+  assert.equal(normalizeTileLetter("q"), "Qu");
+  assert.equal(normalizeTileLetter("qu"), "Qu");
+  assert.equal(normalizeTileLetter("ab"), "A");
+  assert.equal(normalizeTileLetter("123"), "");
+
+  const parsed = parseBoardLetters("T A P S R E I N G L D O Q W H Y", 4);
+  assert.ok(parsed);
+  assert.equal(parsed[3][0].letter, "Qu");
+  assert.equal(parseBoardLetters("ABC", 4), null);
+
+  const updated = updateGridCell(parsed, 0, 0, "q");
+  assert.equal(updated[0][0].letter, "Qu");
+
+  for (const size of [4, 5, 6]) {
+    const words = size === 4 ? ["STAR", "PLAY", "QUIZ"] : ["GARDEN", "WINTER", "QUEST", "BOARD"];
+    const result = buildBoardWithTargetWords(words, size, 12345 + size);
+    assert.equal(result.grid.length, size);
+    assert.ok(result.placedWords.length > 0, `expected placed words for size ${size}`);
+    for (const placed of result.placedWords) {
+      assert.equal(canTraceWordOnGrid(result.grid, placed), true, `size ${size}: ${placed} must trace`);
+    }
+  }
+});
+
+test("core navigation components emit trailing-slash canonical internal links", () => {
+  const files = [
+    "src/components/SiteFooter.tsx",
+    "src/components/GameHeader.tsx",
+    "src/app/HomeClient.tsx",
+  ];
+  const bareInternalLink = /href="(\/[a-z0-9/_-]+)"/g;
+  for (const file of files) {
+    const source = readFileSync(file, "utf8");
+    const matches = [...source.matchAll(bareInternalLink)].map((m) => m[1]);
+    const missingSlash = matches.filter(
+      (url) => url !== "/" && !url.endsWith("/") && !url.split("/").at(-1)?.includes(".")
+    );
+    assert.deepEqual(missingSlash, [], `${file} has internal links missing trailing slash`);
+  }
 });

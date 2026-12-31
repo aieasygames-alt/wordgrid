@@ -21,22 +21,22 @@ interface GameResult {
 }
 
 const entryLinks = [
-  { href: "/play", label: "Play" },
-  { href: "/zen", label: "Unlimited" },
-  { href: "/daily", label: "Daily" },
-  { href: "/weekly", label: "Weekly" },
-  { href: "/challenge", label: "Challenge" },
+  { href: "/play/", label: "Play" },
+  { href: "/zen/", label: "Unlimited" },
+  { href: "/daily/", label: "Daily" },
+  { href: "/weekly/", label: "Weekly" },
+  { href: "/challenge/", label: "Challenge" },
 ];
 
   const supportLinks = [
-  { href: "/guides/play-word-grid-online", label: "Play Guide" },
+  { href: "/guides/play-word-grid-online/", label: "Play Guide" },
   { href: "/guides/play-boggle-online-free/", label: "Free Boggle" },
-  { href: "/guides/boggle-rules-beginners", label: "Rules" },
-  { href: "/guides/how-to-find-more-words", label: "Find More Words" },
-  { href: "/guides/word-grid-strategies", label: "Strategy" },
-  { href: "/solver", label: "Word Grid Solver" },
-  { href: "/stats", label: "Stats" },
-  { href: "/daily/archive", label: "Archive" },
+  { href: "/guides/boggle-rules-beginners/", label: "Rules" },
+  { href: "/guides/how-to-find-more-words/", label: "Find More Words" },
+  { href: "/guides/word-grid-strategies/", label: "Strategy" },
+  { href: "/solver/", label: "Word Grid Solver" },
+  { href: "/stats/", label: "Stats" },
+  { href: "/daily/archive/", label: "Archive" },
 ];
 
 export default function PlayClient() {
@@ -272,16 +272,16 @@ export default function PlayClient() {
           </Link>
         )}
         <section className="mt-10 w-full max-w-5xl grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Link href="/guides/boggle-rules-beginners" className="rounded-2xl border border-border bg-surface/50 p-4 font-semibold hover:bg-surface transition">
+          <Link href="/guides/boggle-rules-beginners/" className="rounded-2xl border border-border bg-surface/50 p-4 font-semibold hover:bg-surface transition">
             Rules guide
           </Link>
-          <Link href="/guides/boggle-scoring-sheet" className="rounded-2xl border border-border bg-surface/50 p-4 font-semibold hover:bg-surface transition">
+          <Link href="/guides/boggle-scoring-sheet/" className="rounded-2xl border border-border bg-surface/50 p-4 font-semibold hover:bg-surface transition">
             Scoring guide
           </Link>
-          <Link href="/guides/boggle-dictionary" className="rounded-2xl border border-border bg-surface/50 p-4 font-semibold hover:bg-surface transition">
+          <Link href="/guides/boggle-dictionary/" className="rounded-2xl border border-border bg-surface/50 p-4 font-semibold hover:bg-surface transition">
             Dictionary guide
           </Link>
-          <Link href="/solver" className="rounded-2xl border border-primary/20 bg-primary/10 p-4 font-semibold text-primary hover:bg-primary/15 transition">
+          <Link href="/solver/" className="rounded-2xl border border-primary/20 bg-primary/10 p-4 font-semibold text-primary hover:bg-primary/15 transition">
             Review with solver
           </Link>
         </section>
@@ -388,16 +388,16 @@ export default function PlayClient() {
           <div className="rounded-3xl border border-border bg-surface/50 p-5 sm:p-6">
             <h2 className="text-2xl font-bold">Choose Your Next Step</h2>
             <div className="mt-4 grid gap-3">
-              <Link href="/guides/boggle-rules-beginners" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/guides/boggle-rules-beginners/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Learn the rules
               </Link>
-              <Link href="/guides/boggle-scoring-sheet" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/guides/boggle-scoring-sheet/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Understand scoring
               </Link>
-              <Link href="/guides/boggle-dictionary" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/guides/boggle-dictionary/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Build vocabulary
               </Link>
-              <Link href="/solver" className="rounded-xl bg-primary/10 border border-primary/20 px-4 py-3 font-semibold text-primary hover:bg-primary/15 transition">
+              <Link href="/solver/" className="rounded-xl bg-primary/10 border border-primary/20 px-4 py-3 font-semibold text-primary hover:bg-primary/15 transition">
                 Review with solver
               </Link>
             </div>

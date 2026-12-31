@@ -47,7 +47,7 @@ export default function DailyArchivePage() {
               WordGrid
             </Link>
             <span>/</span>
-            <Link href="/daily" className="hover:text-text">
+            <Link href="/daily/" className="hover:text-text">
               Daily
             </Link>
             <span>/</span>
@@ -77,10 +77,10 @@ export default function DailyArchivePage() {
                 <Metric label="Latest board" value={formatArchiveDate(archive[0]?.date || "")} />
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link href="/daily" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold shadow-lg shadow-primary/20">
+                <Link href="/daily/" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold shadow-lg shadow-primary/20">
                   Daily
                 </Link>
-                <Link href="/solver" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
+                <Link href="/solver/" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
                   Open solver
                 </Link>
               </div>
@@ -156,7 +156,7 @@ export default function DailyArchivePage() {
                   </Link>
                   {index === 0 && (
                     <Link
-                      href="/daily"
+                      href="/daily/"
                       className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover transition"
                     >
                       Play today
@@ -187,10 +187,10 @@ export default function DailyArchivePage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href="/daily" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold shadow-lg shadow-primary/20">
+              <Link href="/daily/" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold shadow-lg shadow-primary/20">
                 Daily
               </Link>
-              <Link href="/stats" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
+              <Link href="/stats/" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
                 View stats
               </Link>
             </div>

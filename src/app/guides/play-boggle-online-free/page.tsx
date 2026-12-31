@@ -30,6 +30,7 @@ export default function PlayBoggleOnlineFreeGuide() {
         "Choose Zen to explore routes without the clock.",
         "Choose Daily when you want the same board as every other player that day.",
       ]}
+      showInstantBoard
     />
   );
 }

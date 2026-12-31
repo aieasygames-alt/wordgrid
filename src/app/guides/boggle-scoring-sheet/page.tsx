@@ -2,21 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideDesktopShell } from "@/components/GuideDesktopShell";
 import GuideImage from "@/components/GuideImage";
+import BoggleScoreCalculator from "@/components/BoggleScoreCalculator";
 
 export const metadata: Metadata = {
-  title: "Boggle Points & Scoring Chart — WordGrid Rules",
+  title: "Boggle Scoring Chart & Score Calculator (4×4 Classic, 5×5 Big & WordGrid)",
   description:
-    "See WordGrid's Boggle-style points chart by word length, with scoring examples and a clear reference for every round.",
+    "Official-style Classic 4x4 Boggle points (3–4 letters = 1 pt, 5 = 2, 6 = 3, 7 = 5, 8+ = 11), Big Boggle 5x5, WordGrid Online rules, plus a free multi-player score calculator with duplicate cancellation.",
   alternates: { canonical: "/guides/boggle-scoring-sheet/" },
   keywords: [
-    "boggle scoring sheet", "boggle scoring table", "boggle points system",
-    "how does boggle scoring work", "boggle point values", "boggle score calculation",
-    "boggle scoring rules", "boggle point chart",
+    "boggle scoring",
+    "boggle points",
+    "boggle point system",
+    "boggle scoring chart",
+    "boggle score calculator",
+    "7 letter word boggle points",
+    "boggle scoring sheet",
+    "big boggle scoring",
   ],
   openGraph: {
-    title: "WordGrid Points & Scoring Chart",
+    title: "Boggle Scoring Chart & Score Calculator (Classic, Big & WordGrid)",
     description:
-      "Complete Boggle scoring guide with points table, calculation examples, and scoring strategies. Learn to optimize your score.",
+      "Compare Classic 4x4 Boggle, Big Boggle 5x5, and WordGrid Online scoring side by side and calculate multiplayer rounds with duplicate cancellation.",
     images: ["/images/seo/boggle-scoring-sheet.webp"],
   },
 };
@@ -26,13 +32,13 @@ const BASE_URL = "https://wordgrid.games";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "WordGrid Points & Scoring Chart",
+  headline: "Boggle Scoring Chart & Score Calculator",
   description:
-    "A comprehensive Boggle scoring guide including points table, calculation examples, scoring strategies, and optimization techniques for maximizing your score.",
+    "Classic 4x4 Boggle points, Big Boggle 5x5 rules, WordGrid Online scoring, and a free multiplayer score calculator with automatic duplicate word cancellation.",
   author: { "@type": "Organization", name: "WordGrid" },
   publisher: { "@type": "Organization", name: "WordGrid" },
   datePublished: "2026-06-29",
-  dateModified: "2026-08-05",
+  dateModified: "2026-12-31",
   mainEntityOfPage: `${BASE_URL}/guides/boggle-scoring-sheet/`,
 };
 
@@ -42,18 +48,34 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "How does Boggle scoring work?",
+      name: "What is the Classic Boggle scoring chart?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "WordGrid scores words by length: 3 letters = 1 point, 4 letters = 2 points, 5 letters = 4 points, and 6 letters = 6 points. Longer words score more, so a 5-letter word is worth as much as four 3-letter words.",
+        text: "In classic 4x4 tabletop Boggle, 3- and 4-letter words score 1 point, 5 letters score 2 points, 6 letters score 3 points, 7 letters score 5 points, and 8 or more letters score 11 points. Big Boggle (5x5 / 6x6) uses the same point values but requires at least 4 letters.",
       },
     },
     {
       "@type": "Question",
-      name: "What is the scoring chart for Boggle?",
+      name: "How many points is a 7-letter word in Boggle?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The current WordGrid scoring chart is: 3 letters = 1 point, 4 letters = 2 points, 5 letters = 4 points, and 6 letters = 6 points. The current word list contains words through 6 letters.",
+        text: "A 7-letter word is worth 5 points in both Classic 4x4 tabletop Boggle and Big Boggle 5x5. WordGrid's browser game uses a 3-6 letter gameplay dictionary, so 7+ letter words are outside online WordGrid rounds.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do duplicate words cancel out in Boggle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. In multiplayer tabletop Boggle, if two or more players write down the exact same word in a round, that word is crossed off and scores 0 points for everyone who found it. Use the calculator above to cancel duplicates automatically.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does WordGrid Online scoring differ from Classic Boggle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "WordGrid Online uses a faster-scaling point table across its 3-6 letter dictionary: 3 letters = 1 point, 4 letters = 2 points, 5 letters = 4 points, and 6 letters = 6 points. Classic tabletop Boggle scales more gradually and includes 7-letter (5 pts) and 8+ letter (11 pts) words.",
       },
     },
     {
@@ -61,23 +83,7 @@ const faqSchema = {
       name: "How do you calculate Boggle scores?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "To calculate Boggle scores, add up points for each valid word found based on length. For example: if you find CAT (3 letters, 1 point), PLAY (4 letters, 2 points), and QUICK (5 letters, 4 points), your total is 1 + 2 + 4 = 7 points. Longer words disproportionately increase your total score.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is a winning Boggle score?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "There is no universal winning WordGrid score. Board difficulty varies, so compare your score against the same Daily or shared challenge board.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Why do longer words score more in Boggle?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Longer words score more in Boggle because they're harder to find and require more skill. The scoring system is designed to reward vocabulary depth and pattern recognition over speed. A 5-letter word (4 points) equals four 3-letter words (4 points total), encouraging players to hunt for length rather than quantity.",
+        text: "Cross out any words shared by two or more players, remove invalid or too-short words, then add points for each remaining word based on its length. For example, in Classic 4x4 Boggle: cat (1) + play (1) + quick (2) + garden (3) = 7 points.",
       },
     },
   ],
@@ -117,28 +123,76 @@ export default function BoggleScoringSheetGuide() {
             <Link href="/guides/" className="hover:text-text">Guides</Link>
           </nav>
           <h1 className="text-4xl font-bold mb-2">
-            Boggle Points & Scoring Chart
+            Boggle Scoring Chart &amp; Score Calculator
           </h1>
-          <p className="text-text-muted">7 min read &middot; Updated July 2026</p>
+          <p className="text-text-muted">
+            Classic 4×4 Boggle, Big Boggle 5×5, and WordGrid Online points · Updated December 2026
+          </p>
         </header>
 
-        <section className="mb-6 rounded-3xl border border-border bg-surface/50 p-5 sm:p-6">
+        <BoggleScoreCalculator />
+
+        <section className="mb-8 rounded-3xl border border-border bg-surface/50 p-5 sm:p-6">
+          <h2 className="text-2xl font-semibold text-primary mb-3">
+            Boggle Points Chart: Classic 4×4 vs Big 5×5 vs WordGrid Online
+          </h2>
+          <p className="text-sm text-text-muted leading-relaxed mb-4">
+            Use the tabletop columns for physical Boggle games and the WordGrid Online column when playing in this browser.
+            WordGrid&apos;s current online dictionary covers 3–6 letter words, while tabletop Classic and Big Boggle also score 7-letter and 8+ letter finds.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-text-muted">
+                  <th className="py-2 pr-4">Word Length</th>
+                  <th className="py-2 pr-4">Classic 4×4 Boggle</th>
+                  <th className="py-2 pr-4">Big Boggle (5×5 / 6×6)</th>
+                  <th className="py-2 pr-4">WordGrid Online</th>
+                  <th className="py-2">Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["3 letters", "1 pt", "0 pts (4 min)", "1 pt", "CAT, THE, RUN"],
+                  ["4 letters", "1 pt", "1 pt", "2 pts", "PLAY, WORD, GAME"],
+                  ["5 letters", "2 pts", "2 pts", "4 pts", "SCORE, QUICK, BOARD"],
+                  ["6 letters", "3 pts", "3 pts", "6 pts", "PLAYER, GARDEN"],
+                  ["7 letters", "5 pts", "5 pts", "Not in 3–6 list", "Playing, Starter"],
+                  ["8+ letters", "11 pts", "11 pts", "Not in 3–6 list", "Treasure, Gardens"],
+                ].map(([len, classic, big, wordgrid, example]) => (
+                  <tr key={len} className="border-b border-surface">
+                    <td className="py-2.5 pr-4 font-semibold">{len}</td>
+                    <td className="py-2.5 pr-4 font-semibold text-primary">{classic}</td>
+                    <td className="py-2.5 pr-4">{big}</td>
+                    <td className="py-2.5 pr-4">{wordgrid}</td>
+                    <td className="py-2.5 text-xs text-text-dim">{example}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-text-dim">
+            Note: WordGrid uses its own browser scoring table (1 / 2 / 4 / 6) and a 3–6 letter gameplay list, separate from classic tabletop Boggle rules.
+          </p>
+        </section>
+
+        <section className="no-print mb-6 rounded-3xl border border-border bg-surface/50 p-5 sm:p-6">
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <Link href="/play/" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
               <div className="font-semibold text-primary">Play now</div>
-              <p className="mt-1 text-sm text-text-muted">Use the scoring sheet in a live round.</p>
+              <p className="mt-1 text-sm text-text-muted">Test the WordGrid scoring scale in a live round.</p>
             </Link>
-            <Link href="/words/high-scoring-boggle-words/" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
-              <div className="font-semibold text-primary">High scoring words</div>
-              <p className="mt-1 text-sm text-text-muted">See what longer answers look like.</p>
+            <Link href="/guides/boggle-dictionary/" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
+              <div className="font-semibold text-primary">Word checker</div>
+              <p className="mt-1 text-sm text-text-muted">Verify disputed words in batches.</p>
             </Link>
-            <Link href="/solver/" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
-              <div className="font-semibold text-primary">Review solver</div>
-              <p className="mt-1 text-sm text-text-muted">Check the board after play.</p>
+            <Link href="/guides/boggle-generator/" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
+              <div className="font-semibold text-primary">Board generator</div>
+              <p className="mt-1 text-sm text-text-muted">Create custom or printable boards.</p>
             </Link>
-            <Link href="/guides/word-grid-strategies/" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
-              <div className="font-semibold text-primary">Strategy guide</div>
-              <p className="mt-1 text-sm text-text-muted">Move from points to better decisions.</p>
+            <Link href="/guides/boggle-rules-beginners/" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
+              <div className="font-semibold text-primary">Boggle rules</div>
+              <p className="mt-1 text-sm text-text-muted">Check diagonal paths and duplicate rules.</p>
             </Link>
           </div>
         </section>
@@ -146,113 +200,47 @@ export default function BoggleScoringSheetGuide() {
         <div className="space-y-6 text-text">
           <section>
             <p className="leading-relaxed">
-              Understanding <strong>WordGrid scoring</strong> helps you decide
-              when to extend a word instead of collecting another short one. This
-              guide shows the current point system and how to use it in a round.
+              In tabletop games, players check <strong>Boggle points</strong> after
+              the timer ends and cross out any words found by more than one player.
+              In Classic 4×4 Boggle, every 3- or 4-letter word is 1 point, 5 letters
+              score 2, 6 letters score 3, 7 letters score 5, and 8+ letters jump to 11.
             </p>
             <p className="leading-relaxed mt-3">
-              The short version: 3-letter words score 1 point, 4-letter words
-              score 2, 5-letter words score 4, and longer answers pull your
-              total up fast. Use the chart below as a quick Boggle points
-              reference before you play.
-            </p>
-            <p className="leading-relaxed mt-3">
-              If you are still learning the basics, start with{" "}
-              <Link href="/guides/boggle-rules-beginners/" className="text-primary hover:underline">
-                Boggle rules for beginners
-              </Link>
-              . If you want to check missed words after a round, use the{" "}
-              <Link href="/guides/boggle-solver/" className="text-primary hover:underline">
-                solver guide
-              </Link>
-              .
-            </p>
-            <p className="leading-relaxed mt-3">
-              For the tactical side next, move to the{" "}
-              <Link href="/guides/word-grid-strategies/" className="text-primary hover:underline">
-                WordGrid score-improvement strategy guide
-              </Link>
-              .
+              In <strong>WordGrid Online</strong>, longer finds scale faster:
+              3 letters score 1 point, 4 letters score 2, 5 letters score 4, and
+              6 letters score 6. Use the ruleset toggle in the calculator above to
+              match whichever version you are playing.
             </p>
             <GuideImage
               src="/images/seo/boggle-scoring-sheet.webp"
               alt="Boggle scoring sheet showing points by word length"
-              caption="Boggle scoring rewards longer words, so one strong 5-letter word can beat several short finds."
+              caption="Longer words always climb faster—especially 7- and 8-letter finds in tabletop Boggle and 5–6 letter words in WordGrid."
               priority
             />
           </section>
 
-          <section className="rounded-3xl border border-border bg-surface/50 p-5 sm:p-6">
-            <h2 className="text-2xl font-semibold text-primary mb-3">
-              Turn points into a plan
-            </h2>
-            <p className="text-sm text-text-muted leading-relaxed">
-              Once scoring clicks, use the word list and pattern library to hunt
-              longer paths first. That is where the score jumps live.
-            </p>
-          </section>
-
           <section>
             <h2 className="text-2xl font-semibold text-primary mb-3">
-              WordGrid Points Table
+              Duplicate Cancellation &amp; Qu Tile Rules
             </h2>
-            <div className="bg-surface/50 rounded-xl p-4 border border-border">
-              <p className="text-sm text-text-dim mb-3">
-                WordGrid uses this Boggle-style scoring system. It rewards longer
-                words more heavily than classic Boggle does:
-              </p>
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="text-left py-2 text-text-muted">
-                      Word Length
-                    </th>
-                    <th className="text-left py-2 text-text-muted">Points</th>
-                    <th className="text-left py-2 text-text-muted">Examples</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    [3, 1, "CAT, THE, RUN"],
-                    [4, 2, "PLAY, WORD, GAME"],
-                    [5, 4, "SCORE, QUICK, BOARD"],
-                    [6, 6, "PLAYER, GARDEN"],
-                  ].map(([len, pts, example]) => (
-                    <tr key={String(len)} className="border-b border-surface">
-                      <td className="py-2 font-semibold">{len} letters</td>
-                      <td className="py-2 text-primary font-semibold">{pts} pts</td>
-                      <td className="py-2 text-xs text-text-dim">{example}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="bg-surface/50 rounded-xl p-4 border border-border">
+                <h3 className="font-semibold mb-2">Multiplayer duplicate rule</h3>
+                <p className="text-sm text-text-muted leading-relaxed">
+                  After the timer stops, players read their lists aloud. Any word
+                  written by two or more players is crossed out and scores 0 points
+                  for everyone who listed it. Uncommon words win rounds.
+                </p>
+              </div>
+              <div className="bg-surface/50 rounded-xl p-4 border border-border">
+                <h3 className="font-semibold mb-2">Counting the Qu tile</h3>
+                <p className="text-sm text-text-muted leading-relaxed">
+                  The Qu tile occupies one square on the grid, but counts as
+                  <strong> two letters</strong> (Q and U) when scoring word length.
+                  So QUICK is scored as 5 letters even though it uses four tiles.
+                </p>
+              </div>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-text-dim">
-              The current WordGrid word list contains words through 6 letters.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-primary mb-3">
-              How Scoring Works: The Math
-            </h2>
-            <p className="leading-relaxed mb-3">
-              The scoring system heavily rewards length. Here's the breakdown:
-            </p>
-            <div className="bg-surface/50 rounded-xl p-4 border-l-4 border-primary">
-              <p className="text-sm leading-relaxed">
-                <strong>The key insight:</strong> One 5-letter word = 4 points.
-                Four 3-letter words = 4 points. Same time investment, same
-                reward — but the 5-letter word is often easier to spot once you
-                train your brain to look for playable families such as PLAY,
-                PLAYS, PLAYED, and PLAYER.
-              </p>
-            </div>
-            <p className="leading-relaxed mt-3">
-              This is why competitive players <strong>prioritize length over
-              quantity</strong>. Hunting for 5+ letter words is more efficient
-              than chasing every 3-letter word you see.
-            </p>
           </section>
 
           <section>
@@ -261,18 +249,18 @@ export default function BoggleScoringSheetGuide() {
             </h2>
             <div className="space-y-4">
               <div className="bg-surface/50 rounded-xl p-4">
-                <h3 className="font-semibold mb-2">Example 1: Beginner Game</h3>
+                <h3 className="font-semibold mb-2">Example 1: Classic 4×4 Tabletop Round</h3>
                 <ul className="space-y-1 text-sm">
                   <li>CAT (3 letters) = 1 point</li>
-                  <li>THE (3 letters) = 1 point</li>
-                  <li>RUN (3 letters) = 1 point</li>
-                  <li>PLAY (4 letters) = 2 points</li>
-                  <li><strong>Total: 5 points</strong></li>
+                  <li>PLAY (4 letters) = 1 point</li>
+                  <li>QUICK (5 letters, using the Qu tile) = 2 points</li>
+                  <li>GARDEN (6 letters) = 3 points</li>
+                  <li><strong>Total: 7 points</strong> (before duplicate cancellation)</li>
                 </ul>
               </div>
 
               <div className="bg-surface/50 rounded-xl p-4">
-                <h3 className="font-semibold mb-2">Example 2: Intermediate Game</h3>
+                <h3 className="font-semibold mb-2">Example 2: WordGrid Online Round</h3>
                 <ul className="space-y-1 text-sm">
                   <li>PLAY (4 letters) = 2 points</li>
                   <li>BOARD (5 letters) = 4 points</li>
@@ -281,172 +269,30 @@ export default function BoggleScoringSheetGuide() {
                   <li><strong>Total: 18 points</strong></li>
                 </ul>
               </div>
-
-              <div className="bg-surface/50 rounded-xl p-4">
-                <h3 className="font-semibold mb-2">Example 3: Advanced Game</h3>
-                <ul className="space-y-1 text-sm">
-                  <li>GARDEN (6 letters) = 6 points</li>
-                  <li>PLAYER (6 letters) = 6 points</li>
-                  <li>QUICK (5 letters) = 4 points</li>
-                  <li>PLAY (4 letters) = 2 points</li>
-                  <li>CAT (3 letters) = 1 point</li>
-                  <li><strong>Total: 19 points</strong></li>
-                </ul>
-              </div>
             </div>
           </section>
 
           <section>
             <h2 className="text-2xl font-semibold text-primary mb-3">
-              Compare Scores Fairly
-            </h2>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left py-2 text-text-muted">Score Range</th>
-                  <th className="text-left py-2 text-text-muted">Level</th>
-                  <th className="text-left py-2 text-text-muted">Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ["Same board", "Useful comparison", "Compare your Daily or Challenge score with another player on the exact grid."],
-                  ["Different boards", "Not comparable", "Letter layouts change the number and quality of available words."],
-                ].map(([score, level, description]) => (
-                  <tr key={score} className="border-b border-surface">
-                    <td className="py-2">{score}</td>
-                    <td className="py-2">{level}</td>
-                    <td className="py-2 text-xs text-text-dim">{description}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-primary mb-3">
-              Scoring Strategy: How to Maximize Points
+              How to Maximize Your Score
             </h2>
             <div className="space-y-4">
               <div className="bg-surface/50 rounded-xl p-4">
-                <h3 className="font-semibold mb-2">Strategy 1: Length Over Quantity</h3>
+                <h3 className="font-semibold mb-2">Strategy 1: Hunt for extensions</h3>
                 <p className="text-sm leading-relaxed">
-                  Spend your time hunting for 5+ letter words. One 5-letter word
-                  (4 points) equals four 3-letter words (4 points total). It's
-                  more efficient to find one long word than four short ones.
+                  When you spot a base word such as PLAY, scan nearby tiles for
+                  PLAYS, PLAYED, and PLAYER. One extra letter can turn a common
+                  duplicate into a unique, higher-scoring find.
                 </p>
               </div>
-
               <div className="bg-surface/50 rounded-xl p-4">
-                <h3 className="font-semibold mb-2">Strategy 2: Pattern Recognition</h3>
+                <h3 className="font-semibold mb-2">Strategy 2: Prioritize length</h3>
                 <p className="text-sm leading-relaxed">
-                  Look for playable word families such as PLAY, PLAYS, PLAYED,
-                  and PLAYER. Extending a valid stem can uncover a longer word
-                  with a higher score.
+                  In WordGrid Online, one 5-letter word (4 pts) equals four
+                  3-letter words. In Classic Boggle, one 7-letter word (5 pts) or
+                  an 8-letter word (11 pts) can decide an entire round.
                 </p>
               </div>
-
-              <div className="bg-surface/50 rounded-xl p-4">
-                <h3 className="font-semibold mb-2">Strategy 3: Word Extensions</h3>
-                <p className="text-sm leading-relaxed">
-                  When you find a word, check nearby tiles for a playable ending.
-                  A 4-letter word is worth 2 points, while a 5-letter extension is
-                  worth 4. One base word can reveal multiple valid answers.
-                </p>
-              </div>
-
-              <div className="bg-surface/50 rounded-xl p-4">
-                <h3 className="font-semibold mb-2">Strategy 4: Time Management</h3>
-                <p className="text-sm leading-relaxed">
-                  Spend the first 30 seconds scanning for long-word patterns.
-                  Don't submit anything yet. Then prioritize 5+ letter words.
-                  Leave 3-letter words for the final minute.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-primary mb-3">
-              Quick Reference: Point Values
-            </h2>
-            <div className="grid grid-cols-4 gap-3 text-sm">
-              {[
-                [3, 1, "Baseline"],
-                [4, 2, "2×"],
-                [5, 4, "4×"],
-                [6, 6, "6×"],
-              ].map(([len, pts, mult]) => (
-                <div key={String(len)} className="bg-surface/50 rounded-xl p-3 text-center">
-                  <div className="text-xs text-text-dim">{len} letters</div>
-                  <div className="text-lg font-bold text-primary">{pts}</div>
-                  <div className="text-xs text-text-dim">{mult}</div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-primary mb-3">
-              Printable Scoring Sheet
-            </h2>
-            <p className="leading-relaxed mb-3">
-              Use this simplified scoring sheet for quick reference during games:
-            </p>
-            <div className="bg-surface/50 rounded-xl p-4 border border-border">
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <h3 className="font-semibold mb-2">Word Length → Points</h3>
-                  <ul className="space-y-1 font-mono text-xs">
-                    <li>3 → 1</li>
-                    <li>4 → 2</li>
-                    <li>5 → 4</li>
-                    <li>6 → 6</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-2">Key Tips</h3>
-                  <ul className="space-y-1 text-xs">
-                    <li>• 5-letter word = 4× 3-letter</li>
-                    <li>• Extend playable word families</li>
-                    <li>• Check word extensions</li>
-                    <li>• Use the full Timed round</li>
-                    <li>• Hunt for Qu tile</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-primary mb-3">
-              Rules, Scoring, and Review
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Link href="/guides/boggle-rules-beginners/" className="block rounded-xl bg-surface/50 p-4 hover:bg-surface transition">
-                <div className="font-semibold text-primary">Start with the rules</div>
-                <p className="mt-1 text-sm text-text-muted">
-                  Confirm adjacency, minimum word length, and Qu behavior before optimizing score.
-                </p>
-              </Link>
-              <Link href="/guides/boggle-dictionary/" className="block rounded-xl bg-surface/50 p-4 hover:bg-surface transition">
-                <div className="font-semibold text-primary">Know what counts</div>
-                <p className="mt-1 text-sm text-text-muted">
-                  Use the dictionary guide to avoid wasting time on invalid words.
-                </p>
-              </Link>
-              <Link href="/guides/boggle-solver/" className="block rounded-xl bg-surface/50 p-4 hover:bg-surface transition">
-                <div className="font-semibold text-primary">Review with a solver</div>
-                <p className="mt-1 text-sm text-text-muted">
-                  Compare your score to the full board after the game and see where the points were hiding.
-                </p>
-              </Link>
-              <Link href="/play/" className="block rounded-xl border border-primary/20 bg-primary/10 p-4 hover:bg-primary/15 transition">
-                <div className="font-semibold text-primary">Practice live</div>
-                <p className="mt-1 text-sm text-text-muted">
-                  Try a fresh board and apply the length-first scoring approach right away.
-                </p>
-              </Link>
             </div>
           </section>
 
@@ -455,62 +301,31 @@ export default function BoggleScoringSheetGuide() {
               Frequently Asked Questions
             </h2>
             <div className="space-y-4">
-              <details className="bg-surface/50 rounded-xl p-4" open>
-                <summary className="font-semibold cursor-pointer">
-                  How does Boggle scoring work?
-                </summary>
-                <p className="text-text-muted mt-2 text-sm leading-relaxed">
-                  WordGrid scores 3 letters at 1 point, 4 letters at 2, 5
-                  letters at 4, and 6 letters at 6. Longer available answers
-                  are worth more, so extensions are useful when the board allows them.
-                </p>
-              </details>
-              <details className="bg-surface/50 rounded-xl p-4">
-                <summary className="font-semibold cursor-pointer">
-                  What is the scoring chart for Boggle?
-                </summary>
-                <p className="text-text-muted mt-2 text-sm leading-relaxed">
-                  WordGrid scoring chart: 3 letters = 1 point, 4 = 2 points,
-                  5 = 4 points, and 6 = 6 points. The current WordGrid word
-                  list contains words through 6 letters.
-                </p>
-              </details>
-              <details className="bg-surface/50 rounded-xl p-4">
-                <summary className="font-semibold cursor-pointer">
-                  How do you calculate Boggle scores?
-                </summary>
-                <p className="text-text-muted mt-2 text-sm leading-relaxed">
-                  To calculate Boggle scores, add points for each valid word
-                  based on length. Example: CAT (1 point) + PLAY (2 points) +
-                  QUICK (4 points) = 7 points total. Longer words
-                  disproportionately increase your score.
-                </p>
-              </details>
-              <details className="bg-surface/50 rounded-xl p-4">
-                <summary className="font-semibold cursor-pointer">
-                  What is a winning Boggle score?
-                </summary>
-                <p className="text-text-muted mt-2 text-sm leading-relaxed">
-                  Compare scores only on the same board. The Daily and shared
-                  challenge boards give everyone the same grid, making score
-                  comparisons meaningful.
-                </p>
-              </details>
+              {faqSchema.mainEntity.map((item, idx) => (
+                <details key={item.name} className="bg-surface/50 rounded-xl p-4" open={idx === 0}>
+                  <summary className="font-semibold cursor-pointer">
+                    {item.name}
+                  </summary>
+                  <p className="text-text-muted mt-2 text-sm leading-relaxed">
+                    {item.acceptedAnswer.text}
+                  </p>
+                </details>
+              ))}
             </div>
           </section>
 
-          <div className="mt-8 p-6 bg-indigo-900/30 rounded-xl border border-indigo-800/50">
+          <div className="no-print mt-8 p-6 bg-indigo-900/30 rounded-xl border border-indigo-800/50">
             <h2 className="text-xl font-semibold text-primary mb-2">
               Practice Your Scoring Strategy
             </h2>
             <p className="text-text mb-4">
-              Apply these scoring strategies in real games. Prioritize length,
-              hunt for patterns, and watch your scores improve.
+              Try a fresh board right now, hunt for longer word extensions, and
+              review missed paths with the solver afterward.
             </p>
             <div className="flex gap-3 flex-wrap">
               <Link
                 href="/play/"
-                className="px-6 py-3 bg-primary hover:bg-primary-hover transition rounded-xl font-semibold"
+                className="px-6 py-3 bg-primary hover:bg-primary-hover transition rounded-xl font-semibold text-white"
               >
                 Play
               </Link>
@@ -523,7 +338,7 @@ export default function BoggleScoringSheetGuide() {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-border pt-6">
+          <div className="no-print mt-8 border-t border-border pt-6">
             <h2 className="text-lg font-semibold mb-3">Keep Reading</h2>
             <div className="space-y-3">
               <Link
@@ -534,7 +349,18 @@ export default function BoggleScoringSheetGuide() {
                   Boggle Rules for Beginners →
                 </div>
                 <div className="text-sm text-text-muted">
-                  Lock in the core rules before you optimize for points.
+                  Confirm diagonal paths, the Qu tile, and duplicate rules.
+                </div>
+              </Link>
+              <Link
+                href="/guides/boggle-dictionary/"
+                className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
+              >
+                <div className="font-semibold text-primary">
+                  Boggle Dictionary &amp; Word Checker →
+                </div>
+                <div className="text-sm text-text-muted">
+                  Check disputed words in batches and see point values.
                 </div>
               </Link>
               <Link
@@ -545,7 +371,7 @@ export default function BoggleScoringSheetGuide() {
                   Boggle Rules Printable →
                 </div>
                 <div className="text-sm text-text-muted">
-                  Keep the rules and scoring chart together as one reference.
+                  Keep the quick rules and scoring reference together.
                 </div>
               </Link>
               <Link
@@ -557,39 +383,6 @@ export default function BoggleScoringSheetGuide() {
                 </div>
                 <div className="text-sm text-text-muted">
                   Choose higher-value routes and build a repeatable review habit.
-                </div>
-              </Link>
-              <Link
-                href="/guides/boggle-strategy-guide/"
-                className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
-              >
-                <div className="font-semibold text-primary">
-                  Boggle Strategy Guide →
-                </div>
-                <div className="text-sm text-text-muted">
-                  Comprehensive competitive playbook.
-                </div>
-              </Link>
-              <Link
-                href="/guides/boggle-solver/"
-                className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
-              >
-                <div className="font-semibold text-primary">
-                  Boggle Solver →
-                </div>
-                <div className="text-sm text-text-muted">
-                  Review missed words and compare your score with the full board.
-                </div>
-              </Link>
-              <Link
-                href="/play/"
-                className="block bg-surface/50 hover:bg-surface transition rounded-xl p-4"
-              >
-                <div className="font-semibold text-primary">
-                  Play →
-                </div>
-                <div className="text-sm text-text-muted">
-                  Turn better scoring decisions into a live round.
                 </div>
               </Link>
               <Link

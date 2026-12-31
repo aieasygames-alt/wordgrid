@@ -68,7 +68,7 @@ export default function Guide2() {
                   <div className="font-semibold text-primary">Play</div>
                   <p className="mt-1 text-sm text-text-muted">Try the strategy on a live board.</p>
                 </Link>
-                <Link href="/words" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
+                <Link href="/words/" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
                   <div className="font-semibold text-primary">Words</div>
                   <p className="mt-1 text-sm text-text-muted">Study common and high-value words.</p>
                 </Link>

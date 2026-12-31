@@ -28,7 +28,7 @@ export default function SolverLandingPage({
           <nav className="mb-4 flex items-center gap-2 text-sm text-text-dim">
             <Link href="/" className="hover:text-text">WordGrid</Link>
             <span>/</span>
-            <Link href="/solver" className="hover:text-text">Solver</Link>
+            <Link href="/solver/" className="hover:text-text">Solver</Link>
           </nav>
           <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
@@ -46,13 +46,13 @@ export default function SolverLandingPage({
                 reusing a tile and the word appears in the current WordGrid dictionary.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Link href="/solver" className="rounded-xl bg-primary px-5 py-3 font-semibold shadow-lg shadow-primary/20 transition hover:bg-primary-hover">
+                <Link href="/solver/" className="rounded-xl bg-primary px-5 py-3 font-semibold shadow-lg shadow-primary/20 transition hover:bg-primary-hover">
                   Open the solver
                 </Link>
-                <Link href="/play" className="rounded-xl bg-surface px-5 py-3 font-semibold transition hover:bg-surface-hover">
+                <Link href="/play/" className="rounded-xl bg-surface px-5 py-3 font-semibold transition hover:bg-surface-hover">
                   Play first
                 </Link>
-                <Link href="/daily" className="rounded-xl border border-border px-5 py-3 font-semibold text-text-muted transition hover:bg-surface hover:text-text">
+                <Link href="/daily/" className="rounded-xl border border-border px-5 py-3 font-semibold text-text-muted transition hover:bg-surface hover:text-text">
                   Daily board
                 </Link>
               </div>

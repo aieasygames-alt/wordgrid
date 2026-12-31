@@ -92,7 +92,7 @@ export default function Page() {
               WordGrid
             </Link>
             <span>/</span>
-            <Link href="/guides" className="hover:text-text">
+            <Link href="/guides/" className="hover:text-text">
               Guides
             </Link>
             <span>/</span>
@@ -110,27 +110,27 @@ export default function Page() {
               </p>
               <p className="mt-4 text-sm sm:text-base text-text-muted max-w-2xl leading-relaxed">
                 The cleanest workflow is:{" "}
-                <Link href="/play" className="text-primary hover:underline">
+                <Link href="/play/" className="text-primary hover:underline">
                   play a round
                 </Link>
                 , review what counted in the{" "}
-                <Link href="/guides/boggle-dictionary" className="text-primary hover:underline">
+                <Link href="/guides/boggle-dictionary/" className="text-primary hover:underline">
                   dictionary guide
                 </Link>
                 , compare the missed points in the{" "}
-                <Link href="/guides/boggle-scoring-sheet" className="text-primary hover:underline">
+                <Link href="/guides/boggle-scoring-sheet/" className="text-primary hover:underline">
                   scoring sheet
                 </Link>
                 , then come back here and solve the board.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Link href="/play" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold shadow-lg shadow-primary/20">
+                <Link href="/play/" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold shadow-lg shadow-primary/20">
                   Play
                 </Link>
-                <Link href="/daily" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
+                <Link href="/daily/" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">
                   Daily
                 </Link>
-                <Link href="/stats" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
+                <Link href="/stats/" className="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface transition font-semibold text-text-muted hover:text-text">
                   Stats
                 </Link>
               </div>
@@ -167,22 +167,22 @@ export default function Page() {
           <div className="rounded-2xl border border-border bg-surface/50 p-5 sm:p-6">
             <h2 className="text-2xl font-semibold">Related Pages</h2>
             <div className="mt-4 grid gap-3">
-              <Link href="/guides/boggle-rules-beginners" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/guides/boggle-rules-beginners/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Boggle Rules for Beginners
               </Link>
-              <Link href="/guides/boggle-scoring-sheet" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/guides/boggle-scoring-sheet/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Boggle Scoring Sheet
               </Link>
-              <Link href="/guides/boggle-dictionary" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/guides/boggle-dictionary/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Boggle Dictionary
               </Link>
-              <Link href="/guides/boggle-solver" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/guides/boggle-solver/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Solver Guide
               </Link>
-              <Link href="/boggle-solver" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/boggle-solver/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Boggle Solver Online
               </Link>
-              <Link href="/boggle-word-finder" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/boggle-word-finder/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Boggle Word Finder
               </Link>
             </div>

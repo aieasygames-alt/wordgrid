@@ -71,7 +71,7 @@ export default function PrefixStrategyPage() {
           <nav className="text-sm text-text-dim flex items-center gap-2 mb-4">
             <Link href="/" className="hover:text-text">WordGrid</Link>
             <span>/</span>
-            <Link href="/guides" className="hover:text-text">Guides</Link>
+            <Link href="/guides/" className="hover:text-text">Guides</Link>
             <span>/</span>
             <span className="text-text">Prefix Strategy</span>
           </nav>
@@ -108,7 +108,7 @@ export default function PrefixStrategyPage() {
           <div className="mt-4 flex flex-wrap gap-2">
             <Link href="/play/" className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover transition font-semibold">Play</Link>
             <Link href="/guides/word-pattern-library/" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">Pattern library</Link>
-            <Link href="/daily/archive" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">Archive</Link>
+            <Link href="/daily/archive/" className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-hover transition font-semibold">Archive</Link>
           </div>
         </section>
       </GuideDesktopShell>

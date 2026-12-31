@@ -133,10 +133,10 @@ export default function MostCommonBoggleWordsPage() {
           </p>
 
           <GuideActionBar
-            primary={{ href: "/play", label: "Play a board", detail: "Put patterns into practice" }}
-            secondary={{ href: "/solver", label: "Review a board", detail: "Find routes you missed" }}
-            tertiary={{ href: "/guides/boggle-dictionary", label: "Check a word", detail: "Verify dictionary entries" }}
-            quaternary={{ href: "/guides/boggle-scoring-sheet", label: "See points", detail: "Learn the score rules" }}
+            primary={{ href: "/play/", label: "Play a board", detail: "Put patterns into practice" }}
+            secondary={{ href: "/solver/", label: "Review a board", detail: "Find routes you missed" }}
+            tertiary={{ href: "/guides/boggle-dictionary/", label: "Check a word", detail: "Verify dictionary entries" }}
+            quaternary={{ href: "/guides/boggle-scoring-sheet/", label: "See points", detail: "Learn the score rules" }}
           />
 
           <WordListPractice />
@@ -202,10 +202,10 @@ export default function MostCommonBoggleWordsPage() {
           </section>
 
           <nav className="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-amber-300" aria-label="Related guides">
-            <Link href="/guides/boggle-dictionary" className="hover:text-amber-200">Dictionary checker</Link>
-            <Link href="/guides/boggle-scoring-sheet" className="hover:text-amber-200">Scoring guide</Link>
-            <Link href="/guides/word-pattern-library" className="hover:text-amber-200">Word patterns</Link>
-            <Link href="/play" className="hover:text-amber-200">Play WordGrid</Link>
+            <Link href="/guides/boggle-dictionary/" className="hover:text-amber-200">Dictionary checker</Link>
+            <Link href="/guides/boggle-scoring-sheet/" className="hover:text-amber-200">Scoring guide</Link>
+            <Link href="/guides/word-pattern-library/" className="hover:text-amber-200">Word patterns</Link>
+            <Link href="/play/" className="hover:text-amber-200">Play WordGrid</Link>
           </nav>
         </section>
       </GuideDesktopShell>

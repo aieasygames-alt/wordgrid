@@ -162,14 +162,14 @@ export default async function Page({ params }: { params: Promise<{ word: string 
               <p className="text-text-muted text-sm leading-relaxed">
                 Looking to improve your word-finding skills? Check out our{" "}
                 <Link
-                  href="/guides/how-to-find-more-words"
+                  href="/guides/how-to-find-more-words/"
                   className="text-primary hover:text-primary underline"
                 >
                   guide to finding more words
                 </Link>{" "}
                 or read about{" "}
                 <Link
-                  href="/guides/word-grid-strategies"
+                  href="/guides/word-grid-strategies/"
                   className="text-primary hover:text-primary underline"
                 >
                   scoring strategies

@@ -146,7 +146,7 @@ export default function BoggleSolverGuide() {
               <div className="font-semibold text-primary">Play first</div>
               <p className="mt-1 text-sm text-text-muted">Finish a board before review.</p>
             </Link>
-            <Link href="/words" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
+            <Link href="/words/" className="rounded-2xl bg-bg/60 p-4 hover:bg-bg/80 transition">
               <div className="font-semibold text-primary">Words</div>
               <p className="mt-1 text-sm text-text-muted">Search the missed answers.</p>
             </Link>

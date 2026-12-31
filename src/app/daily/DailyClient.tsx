@@ -138,7 +138,7 @@ export default function DailyClient() {
           dateLabel={result.dateLabel}
           streak={result.streak.currentStreak}
           bestCombo={result.bestCombo}
-          onPlayAgain={() => (window.location.href = "/play")}
+          onPlayAgain={() => (window.location.href = "/play/")}
         />
         <section className="mt-6 w-full max-w-2xl border border-border bg-surface/50 p-5 text-center">
           <div className="text-xs font-semibold uppercase tracking-wide text-text-muted">Your Daily baseline</div>
@@ -149,10 +149,10 @@ export default function DailyClient() {
           )}
         </section>
         <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
-          <Link href="/daily/archive" className="rounded-xl bg-surface px-4 py-2 font-semibold hover:bg-surface-hover transition">
+          <Link href="/daily/archive/" className="rounded-xl bg-surface px-4 py-2 font-semibold hover:bg-surface-hover transition">
             Browse Daily Archive
           </Link>
-          <Link href="/solver" className="rounded-xl bg-surface px-4 py-2 font-semibold hover:bg-surface-hover transition">
+          <Link href="/solver/" className="rounded-xl bg-surface px-4 py-2 font-semibold hover:bg-surface-hover transition">
             Review Another Board
           </Link>
         </div>
@@ -161,14 +161,14 @@ export default function DailyClient() {
   }
 
   const entryLinks = [
-    { href: "/play", label: "Play" },
-    { href: "/zen", label: "Zen" },
-    { href: "/daily", label: "Daily" },
-    { href: "/weekly", label: "Weekly" },
-    { href: "/challenge", label: "Challenge" },
-    { href: "/daily/archive", label: "Archive" },
-    { href: "/solver", label: "Word Grid Solver" },
-    { href: "/stats", label: "Stats" },
+    { href: "/play/", label: "Play" },
+    { href: "/zen/", label: "Zen" },
+    { href: "/daily/", label: "Daily" },
+    { href: "/weekly/", label: "Weekly" },
+    { href: "/challenge/", label: "Challenge" },
+    { href: "/daily/archive/", label: "Archive" },
+    { href: "/solver/", label: "Word Grid Solver" },
+    { href: "/stats/", label: "Stats" },
   ];
 
   return (
@@ -243,13 +243,13 @@ export default function DailyClient() {
           <div className="rounded-3xl border border-border bg-surface/50 p-5 sm:p-6">
             <h2 className="text-2xl font-bold">After You Play</h2>
             <div className="mt-4 grid gap-3">
-              <Link href="/daily/archive" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/daily/archive/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Browse previous daily boards
               </Link>
-              <Link href="/guides/boggle-scoring-sheet" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
+              <Link href="/guides/boggle-scoring-sheet/" className="rounded-xl bg-bg/60 px-4 py-3 font-semibold hover:bg-surface-hover transition">
                 Check the scoring guide
               </Link>
-              <Link href="/solver" className="rounded-xl bg-primary/10 border border-primary/20 px-4 py-3 font-semibold text-primary hover:bg-primary/15 transition">
+              <Link href="/solver/" className="rounded-xl bg-primary/10 border border-primary/20 px-4 py-3 font-semibold text-primary hover:bg-primary/15 transition">
                 Review a board with the solver
               </Link>
             </div>

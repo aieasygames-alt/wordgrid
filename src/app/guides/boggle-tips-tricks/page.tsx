@@ -6,7 +6,7 @@ import GuideActionBar from "@/components/GuideActionBar";
 const BASE_URL = "https://wordgrid.games";
 
 export const metadata: Metadata = {
-  title: "Boggle Tips and Tricks: Practical WordGrid Board Scans",
+  title: "Boggle Tips and Tricks: 7 Ways to Spot Higher-Scoring Words Faster",
   description:
     "Use practical Boggle-style tips for WordGrid: scan diagonals, test nearby extensions, use Qu correctly, and review valid routes after a board.",
   alternates: { canonical: `${BASE_URL}/guides/boggle-tips-tricks/` },
@@ -70,10 +70,10 @@ export default function BoggleTipsTricksGuide() {
           </header>
 
           <GuideActionBar
-            primary={{ href: "/play", label: "Play a board", detail: "Try one scanning habit now" }}
-            secondary={{ href: "/solver", label: "Review a board", detail: "See valid routes after play" }}
-            tertiary={{ href: "/guides/boggle-dictionary", label: "Check a word", detail: "Use the game dictionary" }}
-            quaternary={{ href: "/guides/most-common-boggle-words", label: "Practice words", detail: "Study verified examples" }}
+            primary={{ href: "/play/", label: "Play a board", detail: "Try one scanning habit now" }}
+            secondary={{ href: "/solver/", label: "Review a board", detail: "See valid routes after play" }}
+            tertiary={{ href: "/guides/boggle-dictionary/", label: "Check a word", detail: "Use the game dictionary" }}
+            quaternary={{ href: "/guides/most-common-boggle-words/", label: "Practice words", detail: "Study verified examples" }}
           />
 
           <div className="space-y-4 text-text">

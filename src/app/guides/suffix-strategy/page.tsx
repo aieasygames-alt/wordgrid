@@ -71,7 +71,7 @@ export default function SuffixStrategyPage() {
           <nav className="text-sm text-text-dim flex items-center gap-2 mb-4">
             <Link href="/" className="hover:text-text">WordGrid</Link>
             <span>/</span>
-            <Link href="/guides" className="hover:text-text">Guides</Link>
+            <Link href="/guides/" className="hover:text-text">Guides</Link>
             <span>/</span>
             <span className="text-text">Suffix Strategy</span>
           </nav>

@@ -357,9 +357,9 @@ test("challenge API enforces origin, content type, source IP, body size, board f
   const rows: Array<{ board: string; name: string; score: number; found: number; created_at: string }> = [];
   const limits = new Map<string, { requests: number; expires_at: number }>();
   const mockDb = {
-    prepare: (sql: string) => ({
-      bind: (...values: unknown[]) => ({
-        bind: () => { throw new Error("nested bind unused"); },
+    prepare: (sql: string) => {
+      const makeStatement = (values: unknown[]) => ({
+        bind: (...nextValues: unknown[]) => makeStatement(nextValues),
         all: async <T>() => {
           if (sql.includes("INSERT INTO complete_rate_limits")) {
             const [bucket, expiresAt, maxReq] = values as [string, number, number];
@@ -388,8 +388,9 @@ test("challenge API enforces origin, content type, source IP, body size, board f
           }
           return {};
         },
-      }),
-    }),
+      });
+      return makeStatement([]);
+    },
   };
 
   const validBoard = "A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.QU";
@@ -488,4 +489,20 @@ test("challenge API enforces origin, content type, source IP, body size, board f
     env: { DB: mockDb },
   });
   assert.equal(limited.status, 429);
+});
+
+test("ResultScreen avoids literal HTML entities, guides support light mode, and ChallengeClient separates feedback states", () => {
+  const resultScreen = readFileSync("src/components/ResultScreen.tsx", "utf8");
+  assert.ok(!resultScreen.includes("Today&apos;s Daily\""), "JS string literal must not contain &apos;");
+
+  const commonWords = readFileSync("src/app/guides/most-common-boggle-words/page.tsx", "utf8");
+  assert.ok(!commonWords.includes("text-white"), "most-common-boggle-words must use theme text tokens");
+  assert.ok(!commonWords.includes("bg-slate-900"), "most-common-boggle-words must use theme surface tokens");
+
+  const challengeClient = readFileSync("src/app/challenge/ChallengeClient.tsx", "utf8");
+  assert.ok(challengeClient.includes("scoreSaved"));
+  assert.ok(challengeClient.includes("linkCopied"));
+
+  const friendChallenge = readFileSync("src/lib/friend-challenge.ts", "utf8");
+  assert.ok(friendChallenge.includes("row.created_at"), "remote challenge entries must normalize created_at into playedAt");
 });

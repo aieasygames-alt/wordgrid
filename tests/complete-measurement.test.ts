@@ -33,7 +33,7 @@ test("Complete duration starts at deliberate play, freezes when hidden/tutorial 
 test("opening and restoring Complete do not emit starts or finishes; deliberate play starts once per visit", () => {
   const h = harness();
   h.meter.activity(); h.advance(20_000);
-  assert.deepEqual(h.events, []);
+  assert.equal(h.events.length, 0);
   h.meter.interaction(empty); h.advance(2000); h.meter.interaction(empty);
   assert.equal(h.events.length, 1);
   assert.equal(h.events[0].name, "complete_play_start");

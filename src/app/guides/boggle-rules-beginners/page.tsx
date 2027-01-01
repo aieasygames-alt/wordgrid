@@ -521,7 +521,7 @@ export default function BoggleRulesGuide() {
           </section>
 
           {/* CTA */}
-          <div className="mt-8 p-6 bg-indigo-900/30 rounded-xl border border-indigo-800/50">
+          <div className="mt-8 p-6 bg-primary/10 rounded-xl border border-primary/25">
             <h2 className="text-xl font-semibold text-primary mb-2">
               Play Your First Game
             </h2>

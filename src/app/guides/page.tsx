@@ -557,7 +557,7 @@ export default function GuidesIndex() {
           </section>
         ))}
 
-        <div className="mt-8 p-6 bg-indigo-900/30 rounded-3xl border border-indigo-800/50">
+        <div className="mt-8 p-6 bg-primary/10 rounded-3xl border border-primary/25">
           <h2 className="text-xl font-semibold text-primary mb-2">
             Ready to Play?
           </h2>

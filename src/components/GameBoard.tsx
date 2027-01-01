@@ -620,7 +620,7 @@ export default function GameBoard({ grid, initialDuration, startPaused = false, 
                 key={floatingScore.key}
                 className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 animate-score-float flex flex-col items-center"
               >
-                <span className="text-4xl sm:text-5xl font-black text-amber-300 drop-shadow-[0_4px_16px_rgba(251,191,36,0.7)]">
+                <span className="text-4xl sm:text-5xl font-black text-amber-500 dark:text-amber-300 drop-shadow-[0_4px_16px_rgba(251,191,36,0.7)]">
                   +{floatingScore.score}
                 </span>
                 <span className="text-xs font-bold uppercase tracking-wider text-white bg-slate-900/85 px-2.5 py-0.5 rounded-full mt-1 border border-amber-300/30 backdrop-blur-sm shadow-lg">
@@ -827,9 +827,9 @@ export default function GameBoard({ grid, initialDuration, startPaused = false, 
                       key={i}
                       className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold tracking-wide flex items-center gap-1.5 shadow-sm transition ${
                         f.word.length >= 6
-                          ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                          ? "bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30"
                           : f.word.length >= 5
-                          ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
+                          ? "bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30"
                           : "bg-surface-hover text-text border border-border"
                       }`}
                     >

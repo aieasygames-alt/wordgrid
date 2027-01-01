@@ -123,11 +123,11 @@ export default function MostCommonBoggleWordsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <GuideDesktopShell>
         <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:py-14">
-          <p className="text-sm font-semibold uppercase tracking-wide text-amber-300">Practice list</p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-white sm:text-5xl">
+          <p className="text-sm font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">Practice list</p>
+          <h1 className="mt-3 text-4xl font-black tracking-tight text-text sm:text-5xl">
             Common WordGrid words to practice
           </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-text-muted">
             This is a focused practice list, not a claim about universal word frequency. Each example is in the
             current WordGrid dictionary, so you can learn patterns that work in the game you are playing.
           </p>
@@ -148,9 +148,9 @@ export default function MostCommonBoggleWordsPage() {
               ["5 letters", "4 points"],
               ["6 letters", "6 points"],
             ].map(([length, score]) => (
-              <div key={length} className="rounded-lg border border-slate-700 bg-slate-900/70 p-4">
-                <p className="text-sm font-semibold text-slate-300">{length}</p>
-                <p className="mt-1 text-2xl font-black text-amber-300">{score}</p>
+              <div key={length} className="rounded-lg border border-border bg-surface/60 p-4">
+                <p className="text-sm font-semibold text-text-muted">{length}</p>
+                <p className="mt-1 text-2xl font-black text-amber-700 dark:text-amber-300">{score}</p>
               </div>
             ))}
           </div>
@@ -159,16 +159,16 @@ export default function MostCommonBoggleWordsPage() {
             {Object.entries(wordsByLength).map(([length, words]) => (
               <section key={length} aria-labelledby={length.replaceAll(" ", "-")}>
                 <div className="flex items-baseline justify-between gap-4">
-                  <h2 id={length.replaceAll(" ", "-")} className="text-2xl font-bold text-white">
+                  <h2 id={length.replaceAll(" ", "-")} className="text-2xl font-bold text-text">
                     {length}
                   </h2>
-                  <span className="text-sm text-slate-400">Verified in the current dictionary</span>
+                  <span className="text-sm text-text-dim">Verified in the current dictionary</span>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {words.map((word) => (
                     <span
                       key={word}
-                      className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm font-bold tracking-wide text-slate-100"
+                      className="rounded-lg border border-border bg-surface px-3 py-2 font-mono text-sm font-bold tracking-wide text-text"
                     >
                       {word}
                     </span>
@@ -178,9 +178,9 @@ export default function MostCommonBoggleWordsPage() {
             ))}
           </div>
 
-          <section className="mt-12 rounded-lg border border-amber-400/30 bg-amber-400/10 p-6">
-            <h2 className="text-2xl font-bold text-white">Use the list as a scanning drill</h2>
-            <ol className="mt-4 space-y-3 text-slate-200">
+          <section className="mt-12 rounded-lg border border-primary/30 bg-primary/10 p-6">
+            <h2 className="text-2xl font-bold text-text">Use the list as a scanning drill</h2>
+            <ol className="mt-4 space-y-3 text-text-muted">
               <li>1. Start a new board and find a few 3-letter routes without entering them.</li>
               <li>2. Expand each route into nearby 4- and 5-letter possibilities.</li>
               <li>3. Enter the words, then use the board review to spot the routes you missed.</li>
@@ -188,24 +188,24 @@ export default function MostCommonBoggleWordsPage() {
           </section>
 
           <section className="mt-12">
-            <h2 className="text-2xl font-bold text-white">Questions about the word list</h2>
-            <div className="mt-4 divide-y divide-slate-800 rounded-lg border border-slate-800 bg-slate-950/50">
+            <h2 className="text-2xl font-bold text-text">Questions about the word list</h2>
+            <div className="mt-4 divide-y divide-border rounded-lg border border-border bg-surface/50">
               {faqItems.map((item) => (
                 <details key={item.question} className="group p-5">
-                  <summary className="cursor-pointer list-none font-semibold text-white">
+                  <summary className="cursor-pointer list-none font-semibold text-text">
                     {item.question}
                   </summary>
-                  <p className="mt-3 leading-7 text-slate-300">{item.answer}</p>
+                  <p className="mt-3 leading-7 text-text-muted">{item.answer}</p>
                 </details>
               ))}
             </div>
           </section>
 
-          <nav className="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-amber-300" aria-label="Related guides">
-            <Link href="/guides/boggle-dictionary/" className="hover:text-amber-200">Dictionary checker</Link>
-            <Link href="/guides/boggle-scoring-sheet/" className="hover:text-amber-200">Scoring guide</Link>
-            <Link href="/guides/word-pattern-library/" className="hover:text-amber-200">Word patterns</Link>
-            <Link href="/play/" className="hover:text-amber-200">Play WordGrid</Link>
+          <nav className="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-primary" aria-label="Related guides">
+            <Link href="/guides/boggle-dictionary/" className="hover:underline">Dictionary checker</Link>
+            <Link href="/guides/boggle-scoring-sheet/" className="hover:underline">Scoring guide</Link>
+            <Link href="/guides/word-pattern-library/" className="hover:underline">Word patterns</Link>
+            <Link href="/play/" className="hover:underline">Play WordGrid</Link>
           </nav>
         </section>
       </GuideDesktopShell>

@@ -473,7 +473,7 @@ export default function BoggleSolverGuide() {
               Solver Ethics and Fair Play
             </h2>
             <div className="space-y-4">
-              <div className="bg-red-900/20 rounded-xl p-4 border border-red-800/30">
+              <div className="bg-danger-bg/40 rounded-xl p-4 border border-danger/30">
                 <h3 className="font-semibold mb-2">❌ Not Fair: During Play</h3>
                 <p className="text-sm leading-relaxed">
                   Using a solver while playing is cheating. It defeats the
@@ -483,7 +483,7 @@ export default function BoggleSolverGuide() {
                 </p>
               </div>
 
-              <div className="bg-green-900/20 rounded-xl p-4 border border-green-800/30">
+              <div className="bg-success-bg/40 rounded-xl p-4 border border-success/30">
                 <h3 className="font-semibold mb-2">✅ Fair: After Games</h3>
                 <p className="text-sm leading-relaxed">
                   Using solvers after completing games is excellent practice.
@@ -576,7 +576,7 @@ export default function BoggleSolverGuide() {
             </div>
           </section>
 
-          <div className="mt-8 p-6 bg-indigo-900/30 rounded-xl border border-indigo-800/50">
+          <div className="mt-8 p-6 bg-primary/10 rounded-xl border border-primary/25">
             <h2 className="text-xl font-semibold text-primary mb-2">
               Play First, Solve Later
             </h2>

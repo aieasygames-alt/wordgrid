@@ -608,11 +608,11 @@ export default function ResultScreen({
           </div>
 
           <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 sm:p-4 text-center">
-            <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-400">👑 MVP Word</div>
-            <div className="mt-1 text-base sm:text-xl font-black text-amber-300 truncate font-mono">
+            <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">👑 MVP Word</div>
+            <div className="mt-1 text-base sm:text-xl font-black text-amber-900 dark:text-amber-300 truncate font-mono">
               {bestFoundWord ? bestFoundWord.word : "—"}
             </div>
-            <div className="text-[10px] text-amber-400/80 mt-0.5">
+            <div className="text-[10px] text-amber-700/80 dark:text-amber-400/80 mt-0.5">
               {bestFoundWord ? `+${bestFoundWord.score} pts` : "No scored word"}
             </div>
           </div>
@@ -1071,7 +1071,7 @@ export default function ResultScreen({
             onClick={() => trackEvent("result_next_action", { action: mode === "daily" ? "daily_challenge" : "challenge", mode, board_size: grid.length })}
             className="rounded-xl bg-surface px-5 py-3 font-semibold transition hover:bg-surface-hover"
           >
-            {dailyChallengeLabel ? "Challenge Today&apos;s Daily" : "Open Challenge"}
+            {dailyChallengeLabel ? "Challenge Today's Daily" : "Open Challenge"}
           </a>
           {mode !== "daily" && (
             <a

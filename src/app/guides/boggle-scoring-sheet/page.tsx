@@ -314,7 +314,7 @@ export default function BoggleScoringSheetGuide() {
             </div>
           </section>
 
-          <div className="no-print mt-8 p-6 bg-indigo-900/30 rounded-xl border border-indigo-800/50">
+          <div className="no-print mt-8 p-6 bg-primary/10 rounded-xl border border-primary/25">
             <h2 className="text-xl font-semibold text-primary mb-2">
               Practice Your Scoring Strategy
             </h2>

@@ -205,7 +205,7 @@ export default function Guide2() {
               </div>
             </section>
 
-            <div className="mt-8 p-6 bg-indigo-900/30 rounded-3xl border border-indigo-800/50 max-w-4xl">
+            <div className="mt-8 p-6 bg-primary/10 rounded-3xl border border-primary/25 max-w-4xl">
               <h2 className="text-xl font-semibold text-primary mb-2">Start Practicing</h2>
               <p className="text-text mb-4">
                 The daily challenge resets every 24 hours, so it is a perfect place to

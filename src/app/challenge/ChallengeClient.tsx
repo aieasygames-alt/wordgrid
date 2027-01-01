@@ -5,7 +5,19 @@ import Link from "next/link";
 import { decodeBoard, buildBoardUrl } from "@/lib/board-link";
 import { Grid } from "@/lib/boggle";
 import { trackEvent } from "@/lib/analytics";
-import { challengeBoardKey, decodeChallengeEntries, encodeChallengeEntries, fetchRemoteChallengeEntries, getChallengeEntries, getChallengeName, recordChallengeEntry, saveChallengeName, submitRemoteChallengeEntry, FriendChallengeEntry } from "@/lib/friend-challenge";
+import {
+  CHALLENGE_NAME_PATTERN,
+  challengeBoardKey,
+  decodeChallengeEntries,
+  encodeChallengeEntries,
+  fetchRemoteChallengeEntries,
+  getChallengeEntries,
+  getChallengeName,
+  recordChallengeEntry,
+  saveChallengeName,
+  submitRemoteChallengeEntryWithStatus,
+  FriendChallengeEntry,
+} from "@/lib/friend-challenge";
 
 type ChallengeMeta = {
   score: number | null;
@@ -24,9 +36,9 @@ function parseNumber(value: string | null): number | null {
 
 function cellTone(letter: string): string {
   const upper = letter.toUpperCase();
-  if (upper === "QU") return "from-cyan-400/20 to-cyan-500/10 text-cyan-100";
-  if ("AEIOU".includes(upper[0] || "")) return "from-emerald-400/20 to-emerald-500/10 text-emerald-100";
-  return "from-indigo-400/20 to-indigo-500/10 text-slate-100";
+  if (upper === "QU") return "from-cyan-500/20 to-cyan-500/10 text-cyan-900 dark:text-cyan-100";
+  if ("AEIOU".includes(upper[0] || "")) return "from-emerald-500/20 to-emerald-500/10 text-emerald-900 dark:text-emerald-100";
+  return "from-indigo-500/20 to-indigo-500/10 text-text";
 }
 
 function formatMode(mode: string | null): string {
@@ -54,7 +66,9 @@ export default function ChallengeClient() {
   });
   const [entries, setEntries] = useState<FriendChallengeEntry[]>([]);
   const [name, setName] = useState("");
-  const [saved, setSaved] = useState(false);
+  const [scoreSaved, setScoreSaved] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
   const [returnScore, setReturnScore] = useState<number | null>(null);
   const [returnFound, setReturnFound] = useState<number | null>(null);
 
@@ -112,7 +126,9 @@ export default function ChallengeClient() {
   );
   const boardSize = grid?.length ?? 0;
   const completionRate =
-    meta.score !== null && meta.max ? Math.round((meta.score / meta.max) * 100) : null;
+    meta.score !== null && meta.max
+      ? Math.min(100, Math.max(0, Math.round((meta.score / meta.max) * 100)))
+      : null;
   const remainingToMax =
     meta.score !== null && meta.max !== null ? Math.max(0, meta.max - meta.score) : null;
   const sessionLabel = formatSession(meta.session);
@@ -130,11 +146,20 @@ export default function ChallengeClient() {
       playedAt: new Date().toISOString(),
     };
     setEntries(recordChallengeEntry(challengeBoardKey(grid), entry));
-    submitRemoteChallengeEntry(challengeBoardKey(grid), entry).then((remoteEntries) => {
-      if (remoteEntries.length > 0) setEntries(remoteEntries);
-    });
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2200);
+    setScoreSaved(true);
+    setSaveNotice(null);
+    setTimeout(() => setScoreSaved(false), 2200);
+    if (!CHALLENGE_NAME_PATTERN.test(playerName)) {
+      setSaveNotice("Saved locally. Use 1–24 letters, numbers, spaces, hyphens, or underscores to publish to the shared scoreboard.");
+    } else {
+      submitRemoteChallengeEntryWithStatus(challengeBoardKey(grid), entry).then((res) => {
+        if (res.synced && res.entries.length > 0) {
+          setEntries(res.entries);
+        } else if (!res.synced && res.error) {
+          setSaveNotice(`Saved locally (${res.error}).`);
+        }
+      });
+    }
     trackEvent("friend_challenge_score_saved", { board_size: boardSize, source: returnScore !== null ? "played_challenge" : "shared_score" });
   };
 
@@ -149,8 +174,8 @@ export default function ChallengeClient() {
     if (!shareUrl) return;
     try {
       await navigator.clipboard.writeText(shareUrl);
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2200);
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2200);
       trackEvent("friend_challenge_scoreboard_shared", { board_size: boardSize, entries: entries.length });
     } catch {
       // Clipboard may be unavailable.
@@ -293,8 +318,13 @@ export default function ChallengeClient() {
               {scoreToSave !== null && (
                 <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                   <input value={name} onChange={(event) => setName(event.target.value)} maxLength={24} placeholder="Your name" aria-label="Your challenge name" className="min-w-0 flex-1 rounded-xl border border-border bg-bg/70 px-3 py-2 text-sm outline-none focus:border-primary" />
-                  <button onClick={saveLocalScore} className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover">{saved ? "Score saved" : returnScore !== null ? "Save my result" : "Save shared score"}</button>
+                  <button onClick={saveLocalScore} className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover">{scoreSaved ? "Score saved" : returnScore !== null ? "Save my result" : "Save shared score"}</button>
                 </div>
+              )}
+              {saveNotice && (
+                <p role="status" className="mt-2 text-xs text-text-muted">
+                  {saveNotice}
+                </p>
               )}
               {returnScore !== null && meta.score !== null && (
                 <p className={`mt-3 text-sm font-semibold ${returnScore > meta.score ? "text-success" : "text-text-muted"}`}>
@@ -303,7 +333,7 @@ export default function ChallengeClient() {
               )}
               <div className="mt-4 space-y-2">
                 {entries.length === 0 ? <p className="text-sm text-text-muted">No scores saved here yet.</p> : entries.slice(0, 10).map((entry, index) => (
-                  <div key={`${entry.name}-${entry.playedAt}`} className="flex items-center justify-between rounded-xl bg-bg/60 px-3 py-2 text-sm">
+                  <div key={`${entry.name}-${entry.score}-${entry.found}-${entry.playedAt || index}`} className="flex items-center justify-between rounded-xl bg-bg/60 px-3 py-2 text-sm">
                     <span className="font-semibold"><span className="mr-2 text-text-dim">{index + 1}</span>{entry.name}</span>
                     <span className="font-bold text-primary">{entry.score} <span className="text-xs font-normal text-text-muted">({entry.found} words)</span></span>
                   </div>
@@ -311,7 +341,7 @@ export default function ChallengeClient() {
               </div>
               {entries.length > 0 && (
                 <button onClick={copyScoreboardLink} className="mt-4 w-full rounded-xl bg-surface px-4 py-2 text-sm font-semibold hover:bg-surface-hover">
-                  {saved ? "Scoreboard link copied" : "Copy scoreboard link"}
+                  {linkCopied ? "Scoreboard link copied" : "Copy scoreboard link"}
                 </button>
               )}
             </div>

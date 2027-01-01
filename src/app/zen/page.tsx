@@ -85,9 +85,9 @@ export default function Page() {
             <TodayTipCard
               tip={tip}
               grid={warmupGrid}
-              primaryHref="/play?mode=zen"
+              primaryHref="/play/?mode=zen"
               primaryLabel="Start Zen"
-              secondaryHref="/daily"
+              secondaryHref="/daily/"
               secondaryLabel="Open Daily"
               compact
               layout="stack"

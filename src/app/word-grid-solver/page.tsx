@@ -47,10 +47,10 @@ export default function Page() {
           "Open related word lists to practice patterns from your results.",
         ]}
         related={[
-          { href: "/solver", label: "Open word grid solver" },
-          { href: "/words/common-boggle-words", label: "Common Boggle words" },
-          { href: "/words/words-ending-in-ing", label: "ING words" },
-          { href: "/play", label: "Play word grid online" },
+          { href: "/solver/", label: "Open word grid solver" },
+          { href: "/words/common-boggle-words/", label: "Common Boggle words" },
+          { href: "/words/words-ending-in-ing/", label: "ING words" },
+          { href: "/play/", label: "Play word grid online" },
         ]}
         supportedBoards="4x4, 5x5, and 6x6 square boards"
       />

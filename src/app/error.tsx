@@ -21,8 +21,12 @@ export default function Error({
         <h1 className="text-6xl font-bold text-red-500 mb-4">500</h1>
         <h2 className="text-2xl font-semibold mb-4">Something went wrong!</h2>
         <p className="text-text-muted mb-8">
-          An error occurred while processing your request. Don't worry, we've been
-          notified and are working to fix it.
+          An unexpected error occurred in your browser. Try reloading this view,
+          return home, or report persistent issues via our{" "}
+          <Link href="/contact/" className="font-semibold text-primary hover:underline">
+            Contact page
+          </Link>
+          .
         </p>
         <div className="flex gap-4 justify-center">
           <button

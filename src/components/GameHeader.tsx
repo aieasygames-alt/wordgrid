@@ -34,16 +34,19 @@ export default function GameHeader({ currentMode }: Props) {
     setStreak(getStreak());
   }, []);
 
+  const normalizePath = (value: string) => value.replace(/\/+$/, "") || "/";
+
   const isActive = (href: string) => {
+    const normalizedHref = normalizePath(href);
     if (currentMode) {
-      if (href === "/daily" && currentMode === "daily") return true;
-      if (href === "/complete" && currentMode === "complete") return true;
-      if (href === "/play" && currentMode === "play") return true;
-      if (href === "/zen" && currentMode === "zen") return true;
-      if (href === "/training" && currentMode === "training") return true;
-      if (href === "/challenge" && currentMode === "challenge") return true;
+      if (normalizedHref === "/daily" && currentMode === "daily") return true;
+      if (normalizedHref === "/complete" && currentMode === "complete") return true;
+      if (normalizedHref === "/play" && currentMode === "play") return true;
+      if (normalizedHref === "/zen" && currentMode === "zen") return true;
+      if (normalizedHref === "/training" && currentMode === "training") return true;
+      if (normalizedHref === "/challenge" && currentMode === "challenge") return true;
     }
-    return pathname.replace(/\/+$/, "") === href;
+    return normalizePath(pathname) === normalizedHref;
   };
 
   return (

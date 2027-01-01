@@ -41,6 +41,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
       "Connect adjacent letters in square grids to find hidden words. Play free in your browser with timed, Zen, and Daily boards.",
     images: [
       {
-        url: "/share-card-bg.png",
+        url: "/images/seo/wordgrid-og.webp",
         width: 1200,
         height: 630,
         alt: "WordGrid — Free word grid puzzle game",
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Play Word Grid Online Free — WordGrid",
     description: "Find words in square grids. Free browser play, no download.",
-    images: ["/share-card-bg.png"],
+    images: ["/images/seo/wordgrid-og.webp"],
   },
   robots: {
     index: true,

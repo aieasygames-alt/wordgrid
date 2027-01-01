@@ -97,17 +97,17 @@ export default function ChallengeClient() {
   }, []);
 
   const playHref = useMemo(
-    () => (grid ? buildBoardUrl("/play", grid, {
+    () => (grid ? buildBoardUrl("/play/", grid, {
       mode: meta.session ?? undefined,
       source: "challenge",
-      returnTo: "/challenge",
+      returnTo: "/challenge/",
       target: meta.score ?? undefined,
       date: meta.date ?? undefined,
-    }) : "/play"),
+    }) : "/play/"),
     [grid, meta.session, meta.score, meta.date]
   );
   const solverHref = useMemo(
-    () => (grid ? buildBoardUrl("/solver", grid) : "/solver"),
+    () => (grid ? buildBoardUrl("/solver/", grid) : "/solver/"),
     [grid]
   );
   const boardSize = grid?.length ?? 0;

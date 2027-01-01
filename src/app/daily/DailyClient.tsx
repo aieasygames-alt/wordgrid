@@ -213,9 +213,9 @@ export default function DailyClient() {
               density="tight"
               showActionBox={false}
               showGrid={false}
-              primaryHref="/play"
+              primaryHref="/play/"
               primaryLabel="Play"
-              secondaryHref="/guides/word-pattern-library"
+              secondaryHref="/guides/word-pattern-library/"
               secondaryLabel="Pattern Library"
             />
             <DailyMissionPanel

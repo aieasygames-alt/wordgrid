@@ -844,11 +844,11 @@ export default function ResultScreen({
           <TodayTipCard
             tip={boardTip}
             grid={grid}
-            primaryHref="/guides/word-pattern-library"
+            primaryHref="/guides/word-pattern-library/"
             primaryLabel="Study this pattern"
-            secondaryHref="/play"
+            secondaryHref="/play/"
             secondaryLabel="Practice another round"
-            tertiaryHref="/solver"
+            tertiaryHref="/solver/"
             tertiaryLabel="Review in solver"
             compact
           />

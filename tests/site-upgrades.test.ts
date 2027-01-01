@@ -15,7 +15,9 @@ import { crossedCompleteMilestones } from "../src/lib/complete-milestones";
 import { getPatternSprint, PatternFocus } from "../src/lib/pattern-sprint";
 import { Trie } from "../src/lib/dictionary";
 import { solveBoard } from "../src/lib/solver";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { onRequestGet as challengeGet, onRequestPost as challengePost } from "../functions/api/challenge";
 import { getWeeklyChallenge } from "../src/lib/weekly-challenge";
 import { completeHintProgress, completeHintUnlock, CompletePuzzle } from "../src/lib/complete";
 import {
@@ -292,4 +294,198 @@ test("pre-AdSense privacy disclosures, sitemap trimming, and boggle-cheat redire
   assert.ok(redirects.includes("/boggle-cheat/ /solver/ 301"));
   assert.ok(redirects.includes("/boggle-cheat /solver/ 301"));
   assert.equal(existsSync("src/app/boggle-cheat/page.tsx"), false);
+});
+
+test("GameHeader normalizes trailing slashes and JS-prop internal links use trailing slashes", () => {
+  const header = readFileSync("src/components/GameHeader.tsx", "utf8");
+  assert.ok(header.includes("const normalizePath"), "GameHeader must normalize trailing slashes");
+  assert.ok(header.includes("normalizePath(href)"), "GameHeader must normalize href in isActive");
+
+  const walk = (dir: string): string[] => {
+    const out: string[] = [];
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walk(full));
+      else if (/\.(ts|tsx)$/.test(entry.name)) out.push(full);
+    }
+    return out;
+  };
+  const missing: string[] = [];
+  const patterns = [
+    /\b(?:href|primaryHref|secondaryHref|tertiaryHref|quaternaryHref|url)\s*:\s*["'](\/[a-z0-9/_-]+)["']/g,
+    /\b(?:primaryHref|secondaryHref|tertiaryHref|quaternaryHref)=["'](\/[a-z0-9/_-]+)["']/g,
+  ];
+  for (const file of walk("src")) {
+    const content = readFileSync(file, "utf8");
+    for (const re of patterns) {
+      for (const match of content.matchAll(re)) {
+        const url = match[1];
+        if (url !== "/" && !url.endsWith("/") && !url.split("/").at(-1)?.includes(".")) {
+          missing.push(`${file}: ${url}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(missing, [], `Internal links missing trailing slash: ${missing.join(", ")}`);
+});
+
+test("static asset hygiene, favicon.ico, lightweight OG image, and trust pages are in place", () => {
+  assert.equal(existsSync("public/favicon.ico"), true);
+  const ico = readFileSync("public/favicon.ico");
+  assert.deepEqual(Array.from(ico.subarray(0, 4)), [0, 0, 1, 0], "favicon.ico must start with ICO header");
+  assert.equal(existsSync("public/_error_headers"), false);
+
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  assert.ok(layout.includes("/favicon.ico"));
+  assert.ok(layout.includes("/images/seo/wordgrid-og.webp"));
+  assert.ok(!layout.includes("/share-card-bg.png"));
+
+  const howToPlay = readFileSync("src/components/HowToPlayModal.tsx", "utf8");
+  assert.ok(!howToPlay.includes("6~10+"));
+  assert.ok(!howToPlay.includes("bg-slate-900/95"));
+
+  const errorPage = readFileSync("src/app/error.tsx", "utf8");
+  assert.ok(!errorPage.includes("we've been"));
+  assert.ok(errorPage.includes("/contact/"));
+
+  const llms = readFileSync("public/llms.txt", "utf8");
+  assert.ok(llms.includes("/complete/"));
+  assert.ok(llms.includes("/guides/boggle-scoring-sheet/"));
+});
+
+test("challenge API enforces origin, content type, source IP, body size, board format, score bounds, and rate limit", async () => {
+  const rows: Array<{ board: string; name: string; score: number; found: number; created_at: string }> = [];
+  const limits = new Map<string, { requests: number; expires_at: number }>();
+  const mockDb = {
+    prepare: (sql: string) => ({
+      bind: (...values: unknown[]) => ({
+        bind: () => { throw new Error("nested bind unused"); },
+        all: async <T>() => {
+          if (sql.includes("INSERT INTO complete_rate_limits")) {
+            const [bucket, expiresAt, maxReq] = values as [string, number, number];
+            const current = limits.get(bucket);
+            if (!current) {
+              limits.set(bucket, { requests: 1, expires_at: expiresAt });
+              return { results: [{ requests: 1 }] as T[] };
+            }
+            if (current.requests >= maxReq) return { results: [] as T[] };
+            current.requests += 1;
+            return { results: [{ requests: current.requests }] as T[] };
+          }
+          if (sql.includes("SELECT name, score, found, created_at FROM challenge_scores")) {
+            const [board] = values as [string];
+            return { results: rows.filter((r) => r.board === board) as T[] };
+          }
+          return { results: [] as T[] };
+        },
+        run: async () => {
+          if (sql.includes("DELETE FROM complete_rate_limits")) {
+            const [now] = values as [number];
+            for (const [k, v] of limits.entries()) if (v.expires_at < now) limits.delete(k);
+          } else if (sql.includes("INSERT INTO challenge_scores")) {
+            const [board, name, score, found] = values as [string, string, number, number];
+            rows.push({ board, name, score, found, created_at: "2027-01-01 00:00:00" });
+          }
+          return {};
+        },
+      }),
+    }),
+  };
+
+  const validBoard = "A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.QU";
+  const postReq = (body: unknown, headers: Record<string, string> = {}) =>
+    new Request("https://wordgrid.games/api/challenge", {
+      method: "POST",
+      headers: {
+        origin: "https://wordgrid.games",
+        "content-type": "application/json",
+        "cf-connecting-ip": "203.0.113.10",
+        ...headers,
+      },
+      body: typeof body === "string" ? body : JSON.stringify(body),
+    });
+
+  // Bad GET board key
+  const badGet = await challengeGet({
+    request: new Request("https://wordgrid.games/api/challenge?board=invalid"),
+    env: { DB: mockDb },
+  });
+  assert.equal(badGet.status, 400);
+
+  // Cross-origin rejected
+  const crossOrigin = await challengePost({
+    request: postReq({ board: validBoard, name: "Alice", score: 10, found: 5 }, { origin: "https://evil.example" }),
+    env: { DB: mockDb },
+  });
+  assert.equal(crossOrigin.status, 403);
+
+  // Non-JSON rejected
+  const badType = await challengePost({
+    request: postReq("plain", { "content-type": "text/plain" }),
+    env: { DB: mockDb },
+  });
+  assert.equal(badType.status, 415);
+
+  // Missing cf-connecting-ip fails closed
+  const noIp = await challengePost({
+    request: new Request("https://wordgrid.games/api/challenge", {
+      method: "POST",
+      headers: { origin: "https://wordgrid.games", "content-type": "application/json" },
+      body: JSON.stringify({ board: validBoard, name: "Alice", score: 10, found: 5 }),
+    }),
+    env: { DB: mockDb },
+  });
+  assert.equal(noIp.status, 503);
+
+  // Oversized payload rejected
+  const tooBig = await challengePost({
+    request: postReq({ board: validBoard, name: "A".repeat(2500), score: 10, found: 5 }),
+    env: { DB: mockDb },
+  });
+  assert.equal(tooBig.status, 413);
+
+  // Absurd score rejected
+  const absurdScore = await challengePost({
+    request: postReq({ board: validBoard, name: "Alice", score: 999999, found: 5 }),
+    env: { DB: mockDb },
+  });
+  assert.equal(absurdScore.status, 400);
+
+  // Score exceeding found * 11 rejected
+  const impossibleRatio = await challengePost({
+    request: postReq({ board: validBoard, name: "Alice", score: 100, found: 2 }),
+    env: { DB: mockDb },
+  });
+  assert.equal(impossibleRatio.status, 400);
+
+  // Valid submission accepted (including found: 0 for score-only shared links)
+  const ok1 = await challengePost({
+    request: postReq({ board: validBoard, name: "Alice", score: 24, found: 6 }),
+    env: { DB: mockDb },
+  });
+  assert.equal(ok1.status, 200);
+  const ok2 = await challengePost({
+    request: postReq({ board: validBoard, name: "Bob", score: 18, found: 0 }),
+    env: { DB: mockDb },
+  });
+  assert.equal(ok2.status, 200);
+  const data = await ok2.json() as { entries: Array<{ name: string; score: number }> };
+  assert.equal(data.entries.length, 2);
+
+  // Rate limit triggers after 15 requests/min from same IP
+  let lastStatus = 200;
+  for (let i = 0; i < 15; i++) {
+    const res = await challengePost({
+      request: postReq({ board: validBoard, name: "Spam", score: 1, found: 1 }, { "cf-connecting-ip": "203.0.113.99" }),
+      env: { DB: mockDb },
+    });
+    if (i === 14) assert.equal(res.status, 200);
+    lastStatus = res.status;
+  }
+  assert.equal(lastStatus, 200);
+  const limited = await challengePost({
+    request: postReq({ board: validBoard, name: "Spam", score: 1, found: 1 }, { "cf-connecting-ip": "203.0.113.99" }),
+    env: { DB: mockDb },
+  });
+  assert.equal(limited.status, 429);
 });

@@ -69,10 +69,10 @@ export default function AdvancedBoggleStrategiesGuide() {
           </header>
 
           <GuideActionBar
-            primary={{ href: "/play", label: "Practice a board", detail: "Apply one technique at a time" }}
-            secondary={{ href: "/solver", label: "Review routes", detail: "Find a missed legal path" }}
-            tertiary={{ href: "/guides/boggle-dictionary", label: "Check a word", detail: "Confirm current dictionary entries" }}
-            quaternary={{ href: "/words/high-scoring-boggle-words", label: "Study 5-6 letters", detail: "Practice score-efficient targets" }}
+            primary={{ href: "/play/", label: "Practice a board", detail: "Apply one technique at a time" }}
+            secondary={{ href: "/solver/", label: "Review routes", detail: "Find a missed legal path" }}
+            tertiary={{ href: "/guides/boggle-dictionary/", label: "Check a word", detail: "Confirm current dictionary entries" }}
+            quaternary={{ href: "/words/high-scoring-boggle-words/", label: "Study 5-6 letters", detail: "Practice score-efficient targets" }}
           />
 
           <div className="space-y-4 text-text">

@@ -19,6 +19,8 @@ const UPDATED_URLS = new Set([
   "/guides/most-common-boggle-words/",
 ]);
 const JANUARY_2027_UPDATED_URLS = new Set([
+  "/about/",
+  "/contact/",
   "/privacy/",
   "/words/",
   "/solver/",

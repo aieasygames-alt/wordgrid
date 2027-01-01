@@ -68,10 +68,10 @@ export default function HowToFindMoreWordsGuide() {
           </header>
 
           <GuideActionBar
-            primary={{ href: "/play", label: "Play a board", detail: "Try one habit immediately" }}
-            secondary={{ href: "/solver", label: "Review routes", detail: "Spot paths you missed" }}
-            tertiary={{ href: "/guides/boggle-dictionary", label: "Check a word", detail: "Confirm current entries" }}
-            quaternary={{ href: "/guides/most-common-boggle-words", label: "Practice words", detail: "Study verified examples" }}
+            primary={{ href: "/play/", label: "Play a board", detail: "Try one habit immediately" }}
+            secondary={{ href: "/solver/", label: "Review routes", detail: "Spot paths you missed" }}
+            tertiary={{ href: "/guides/boggle-dictionary/", label: "Check a word", detail: "Confirm current entries" }}
+            quaternary={{ href: "/guides/most-common-boggle-words/", label: "Practice words", detail: "Study verified examples" }}
           />
 
           <div className="space-y-4 text-text">

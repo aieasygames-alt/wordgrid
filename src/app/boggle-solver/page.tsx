@@ -47,10 +47,10 @@ export default function Page() {
           "Practice the missed prefixes, suffixes, and Qu paths on a new board.",
         ]}
         related={[
-          { href: "/solver", label: "Live solver" },
-          { href: "/guides/boggle-solver", label: "Solver guide" },
-          { href: "/guides/boggle-rules-beginners", label: "Boggle rules" },
-          { href: "/words/high-scoring-boggle-words", label: "High scoring words" },
+          { href: "/solver/", label: "Live solver" },
+          { href: "/guides/boggle-solver/", label: "Solver guide" },
+          { href: "/guides/boggle-rules-beginners/", label: "Boggle rules" },
+          { href: "/words/high-scoring-boggle-words/", label: "High scoring words" },
         ]}
         supportedBoards="4x4, 5x5, and 6x6 square boards"
       />

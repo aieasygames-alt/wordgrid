@@ -148,9 +148,9 @@ export default function PlayClient() {
         grid={grid}
         compact
         layout="stack"
-        primaryHref="/daily"
+        primaryHref="/daily/"
         primaryLabel="Open Daily"
-        secondaryHref="/solver"
+        secondaryHref="/solver/"
         secondaryLabel="Open Solver"
       />
       <div className="rounded-3xl border border-border bg-surface/50 p-5 sm:p-6 shadow-xl shadow-black/10">

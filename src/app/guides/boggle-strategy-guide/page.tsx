@@ -72,10 +72,10 @@ export default function BoggleStrategyGuide() {
           </header>
 
           <GuideActionBar
-            primary={{ href: "/play", label: "Play a board", detail: "Practice the scan on a live grid" }}
-            secondary={{ href: "/solver", label: "Review a board", detail: "Compare your routes after play" }}
-            tertiary={{ href: "/guides/boggle-dictionary", label: "Check a word", detail: "Confirm a dictionary entry" }}
-            quaternary={{ href: "/guides/boggle-scoring-sheet", label: "See scoring", detail: "Use the current points table" }}
+            primary={{ href: "/play/", label: "Play a board", detail: "Practice the scan on a live grid" }}
+            secondary={{ href: "/solver/", label: "Review a board", detail: "Compare your routes after play" }}
+            tertiary={{ href: "/guides/boggle-dictionary/", label: "Check a word", detail: "Confirm a dictionary entry" }}
+            quaternary={{ href: "/guides/boggle-scoring-sheet/", label: "See scoring", detail: "Use the current points table" }}
           />
 
           <div className="space-y-8 text-text">

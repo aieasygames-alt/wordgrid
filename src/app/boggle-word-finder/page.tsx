@@ -48,10 +48,10 @@ export default function Page() {
           "Replay a fresh board and look for the same patterns earlier.",
         ]}
         related={[
-          { href: "/solver", label: "Live word finder" },
-          { href: "/words/3-letter-boggle-words", label: "3 letter words" },
-          { href: "/words/5-letter-boggle-words", label: "5 letter words" },
-          { href: "/guides/how-to-find-more-words", label: "Find more words" },
+          { href: "/solver/", label: "Live word finder" },
+          { href: "/words/3-letter-boggle-words/", label: "3 letter words" },
+          { href: "/words/5-letter-boggle-words/", label: "5 letter words" },
+          { href: "/guides/how-to-find-more-words/", label: "Find more words" },
         ]}
         supportedBoards="4x4, 5x5, and 6x6 square boards"
       />

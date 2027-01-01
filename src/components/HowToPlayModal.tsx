@@ -28,7 +28,7 @@ export default function HowToPlayModal({ isOpen, onClose }: Props) {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg rounded-3xl border border-border bg-slate-900/95 p-6 sm:p-7 shadow-2xl text-text overflow-y-auto max-h-[90vh]"
+        className="relative w-full max-w-lg rounded-3xl border border-border bg-surface p-6 sm:p-7 shadow-2xl text-text overflow-y-auto max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -111,8 +111,11 @@ export default function HowToPlayModal({ isOpen, onClose }: Props) {
                 <div className="bg-surface/80 rounded-lg p-1.5 border border-border">3L: <span className="text-primary font-bold">1 pt</span></div>
                 <div className="bg-surface/80 rounded-lg p-1.5 border border-border">4L: <span className="text-primary font-bold">2 pts</span></div>
                 <div className="bg-surface/80 rounded-lg p-1.5 border border-border">5L: <span className="text-primary font-bold">4 pts</span></div>
-                <div className="bg-amber-500/20 text-amber-300 rounded-lg p-1.5 border border-amber-500/30">6L+: <span className="font-bold">6~10+</span></div>
+                <div className="bg-primary/15 text-primary rounded-lg p-1.5 border border-primary/30">6L: <span className="font-bold">6 pts</span></div>
               </div>
+              <p className="mt-2 text-xs text-text-muted leading-relaxed">
+                Complete mode uses an untimed 4+ letter editorial word list. Classic physical Boggle scoring (7L = 5, 8L+ = 11) is available in the Boggle Score Calculator.
+              </p>
             </div>
           </div>
         </div>

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/`,
     images: [
       {
-        url: "/share-card-bg.png",
+        url: "/images/seo/wordgrid-og.webp",
         width: 1200,
         height: 630,
         alt: "WordGrid tools platform",
